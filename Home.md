@@ -8,6 +8,10 @@ This three-credit CSE 4099 independent study explores how distributed systems ca
 
 The study is supervised by Professor Matthew Lamoureux. Noah Steinberg and Maxwell Hawksby are completing related independent studies and will collaborate on the shared Hadoop environment while maintaining individual areas of responsibility.
 
+## Current phase
+
+The Hadoop cluster is operating with one controller and three workers. Week 2 loaded Apollo 11 transcripts and completed a distributed word-count job. [Week 3](Week-3-Relational-Operations-in-SQL-and-Hadoop) converts the transcript into relations, performs a natural join and grouped aggregation in Hadoop, and checks the results against SQLite. All 8,420 joined rows and all four aggregate rows match exactly.
+
 ## Primary objectives
 
 The project is intended to develop the ability to:
@@ -41,13 +45,13 @@ The project uses four UConn-hosted RHEL 9 virtual machines:
 - Four virtual CPUs and 8 GB of memory per VM.
 - A system drive and a separate 1 TB data drive on each VM.
 
-The intended Hadoop architecture includes:
+The Hadoop architecture includes:
 
 - HDFS NameNode and DataNodes for distributed storage.
 - YARN ResourceManager and NodeManagers for resource allocation.
 - MapReduce for distributed batch processing.
 
-Exact storage mounts, service placement, and provisioning settings will be verified before the supplied installation script is executed.
+Hadoop is installed on all four machines. The separate data filesystems are mounted, all three storage and compute workers are registered, and the initial distributed acceptance test passed.
 
 ## Course resources
 
@@ -101,7 +105,6 @@ The independent study will produce:
 - Regular GitHub and Wiki contributions throughout the semester.
 - A final written report summarizing the experiments and lessons learned.
 - Weekly meetings with the faculty supervisor.
-
 
 ## Documentation policy
 
