@@ -211,7 +211,7 @@ overhead, as in Week 3. They do not show how either approach scales.
   seeds.
 - Small data: correctness evidence, not a performance benchmark.
 
-## Avoiding AI slop
+## Improvments with AI
 
 - Every script maps to a section of MMDS Chapter 3 or a stated assignment step.
 - Exact Jaccard over every pair that shares a shingle is the oracle; no
