@@ -12,6 +12,8 @@ The study is supervised by Professor Matthew Lamoureux. Noah Steinberg and Maxwe
 
 The Hadoop cluster is operating with one controller and three workers. Week 2 loaded Apollo 11 transcripts and completed a distributed word-count job. [Week 3](Week-3-Relational-Operations-in-SQL-and-Hadoop) converts the transcript into relations, performs a natural join and grouped aggregation in Hadoop, and checks the results against SQLite. All 8,420 joined rows and all four aggregate rows match exactly.
 
+[Week 4](Week-4:-Finding-Similar-Items) applies shingling, minhash, and locality-sensitive hashing (MMDS Chapter 3) to find air-to-ground passages replayed in the public-affairs commentary. The chosen LSH setting finds 93% of cross-file near-duplicates, and the Hadoop version produces exactly the same 8,842 candidate pairs as the local code.
+
 ## Primary objectives
 
 The project is intended to develop the ability to:
