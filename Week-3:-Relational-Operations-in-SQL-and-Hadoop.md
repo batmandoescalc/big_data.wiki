@@ -51,6 +51,26 @@ The first live attempt exposed an important distributed-systems issue: Hadoop gr
 
 SQLite and Hadoop produced exactly the same 8,420 joined rows and four aggregate rows after canonical sorting. Both joined-output hashes were `005dd1a568a42cd191c060df7907cbbc20b33709828021012b44d4e0fb9929ad`; both aggregate hashes were `aa60fb72284e97b1a893282abaec961925abe28c6ad7a637db048963cfdc6d3e`.
 
+## Interpreting the results
+
+The join and aggregation produced four speaker categories. Crew members made 53.33% of the matched utterances but only 46.41% of the words, averaging 11.87 words per utterance. Mission control made 46.13% of the utterances but 53.33% of the words, averaging 15.77 words per utterance.
+
+A cautious interpretation is that crew communication was somewhat more frequent but usually shorter, while mission-control turns more often contained longer instructions or explanations. This is a description of the transcript data, not a psychological conclusion about individual speakers; transcript conventions and missing context limit what can be inferred.
+
+## Join correctness and buffering
+
+The initial reduce-side join assumed that speaker metadata would arrive before utterance records in each reducer key group. Hadoop guarantees grouping by key, but it does not guarantee value order within that group. The initial live output therefore contained only 4,705 joined rows.
+
+The corrected reducer buffered utterances until the speaker metadata was available. It then produced all 8,420 expected joined rows, and the joined output and aggregate totals matched SQLite exactly.
+
+However, buffering is not ideal for a scalable join: a popular key could force one reducer to hold too many fact records in memory. Week 5 therefore replaces this pattern for new work with a map-side replicated join, where the small speaker lookup table is sent to each mapper and each utterance is joined immediately.
+
+## Runtime interpretation
+
+SQLite completed the Apollo query in approximately 0.1 seconds, while the original two-job Hadoop pipeline took approximately 95.34 seconds. This does not mean Hadoop is incorrect or universally slower. The Apollo input was only about 2.2 MB, so it was too small to offset Hadoop's fixed costs: two YARN submissions, container/JVM/Python startup, shuffle and sort phases, an intermediate HDFS write/read, and reducers.
+
+The Week 5 one-job map-side version removed a YARN submission and the intermediate HDFS output. It matched SQLite exactly and took approximately 46.59 seconds. This supports the conclusion that much of the original time was fixed distributed-system overhead rather than computation on the transcript itself.
+
 ## Runtime
 
 | Operation | Wall-clock time |
