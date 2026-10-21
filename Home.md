@@ -23,10 +23,10 @@ New readers can understand and test the repository without cluster access:
 
 | Week | Topic | Main result |
 | --- | --- | --- |
-| [Week 1](Week-1:-Distributed-File-Systems-and-MapReduce-Foundations) | Distributed file systems, MapReduce, and SSH | Established the conceptual and access foundation for one controller and three workers. |
-| [Week 2](Week-2:-Examples-of-MapReduce-Algorithms) | Hadoop setup and word count | Counted 355,040 Apollo word occurrences and 8,184 distinct words, matching an independent local scan. |
-| [Week 3](Week-3:-Relational-Operations-in-SQL-and-Hadoop) | SQL-equivalent join, grouping, and aggregation | SQLite and Hadoop agreed on 8,420 joined utterances and four category totals. |
-| [Week 4](Week-4:-Finding-Similar-Items) | Shingling, minhash, and LSH | The selected setting recovered 93% of true cross-file near-duplicates; Hadoop/local candidates matched. |
+| [Week 1](https://github.com/batmandoescalc/big_data/wiki/Week-1:-Distributed-File-Systems-and-MapReduce-Foundations) | Distributed file systems, MapReduce, and SSH | Established the conceptual and access foundation for one controller and three workers. |
+| [Week 2](https://github.com/batmandoescalc/big_data/wiki/Week-2:-Examples-of-MapReduce-Algorithms) | Hadoop setup and word count | Counted 355,040 Apollo word occurrences and 8,184 distinct words, matching an independent local scan. |
+| [Week 3](https://github.com/batmandoescalc/big_data/wiki/Week-3:-Relational-Operations-in-SQL-and-Hadoop) | SQL-equivalent join, grouping, and aggregation | SQLite and Hadoop agreed on 8,420 joined utterances and four category totals. |
+| [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4:-Finding-Similar-Items) | Shingling, minhash, and LSH | The selected setting recovered 93% of true cross-file near-duplicates; Hadoop/local candidates matched. |
 | [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Join redesign and scaling | A map-side join removed the reducer buffer; the Hadoop/SQLite median gap narrowed to about 9% at 2 GiB. |
 | [Week 6](Midsemester-Checkpoint-Repository-Guide) | Repository organization and Git review | Consolidated onboarding, key functions, results, and previously unmerged contributions. |
 
