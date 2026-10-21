@@ -1,120 +1,60 @@
-# CSE 4099 Independent Study Overview
+# CSE 4099 Independent Study
 
-## Project title
+**Deploying Hadoop Clusters and Building Algorithms for Big Data**
 
-**Deploying Hadoop Clusters and Building Clustering Algorithms for Big Data**
+This three-credit independent study connects *Mining of Massive Datasets* to a
+four-node Hadoop environment. Noah Steinberg and Maxwell Hawksby collaborate on
+the shared cluster under Professor Matthew Lamoureux while maintaining their
+own areas of emphasis.
 
-This three-credit CSE 4099 independent study explores how distributed systems can store and process datasets that are too large for a single computer. The project combines theoretical study with hands-on deployment, testing, and algorithm development using a four-node Hadoop environment provided by UConn.
+## Getting started
 
-The study is supervised by Professor Matthew Lamoureux. Noah Steinberg and Maxwell Hawksby are completing related independent studies and will collaborate on the shared Hadoop environment while maintaining individual areas of responsibility.
+New readers can understand and test the repository without cluster access:
 
-## Current phase
+1. Read the [repository README](https://github.com/batmandoescalc/big_data#readme)
+   for the architecture, safety boundaries, and local test commands.
+2. Use the [repository guide](https://github.com/batmandoescalc/big_data/blob/dev/docs/REPOSITORY_GUIDE.md)
+   to find the important scripts, functions, and results.
+3. Choose a weekly Wiki page below for the full concepts and evidence.
+4. Use authorized university access only for live cluster commands. Never
+   commit credentials, keys, private host details, datasets, or run logs.
 
-The Hadoop cluster is operating with one controller and three workers. Week 2 loaded Apollo 11 transcripts and completed a distributed word-count job. [Week 3](Week-3-Relational-Operations-in-SQL-and-Hadoop) converts the transcript into relations, performs a natural join and grouped aggregation in Hadoop, and checks the results against SQLite. All 8,420 joined rows and all four aggregate rows match exactly.
+## Topic outline
 
-[Week 4](Week-4:-Finding-Similar-Items) applies shingling, minhash, and locality-sensitive hashing (MMDS Chapter 3) to find air-to-ground passages replayed in the public-affairs commentary. The chosen LSH setting finds 93% of cross-file near-duplicates, and the Hadoop version produces exactly the same 8,842 candidate pairs as the local code.
-
-## Primary objectives
-
-The project is intended to develop the ability to:
-
-- Explain the core principles and challenges of large-scale data mining.
-- Describe and apply the MapReduce programming model.
-- Understand distributed storage, replication, parallel execution, and failure recovery.
-- Deploy and evaluate Hadoop on multiple virtual machines.
-- Load and process large datasets using HDFS and MapReduce.
-- Evaluate the scalability and performance of distributed computations.
-- Apply and compare machine-learning techniques designed for large datasets.
-
-## Areas of responsibility
-
-The planned areas of emphasis are:
-
-- Hadoop deployment and large-scale clustering.
-- Cluster stress testing and performance measurement.
-- MapReduce job development.
-- Boosting and other scalable machine-learning approaches.
-- Shared documentation, experiments, and troubleshooting.
-
-Although individual students may emphasize different areas, both students are expected to understand and contribute to the complete project.
+| Week | Topic | Main result |
+| --- | --- | --- |
+| [Week 1](Week-1:-Distributed-File-Systems-and-MapReduce-Foundations) | Distributed file systems, MapReduce, and SSH | Established the conceptual and access foundation for one controller and three workers. |
+| [Week 2](Week-2:-Examples-of-MapReduce-Algorithms) | Hadoop setup and word count | Counted 355,040 Apollo word occurrences and 8,184 distinct words, matching an independent local scan. |
+| [Week 3](Week-3:-Relational-Operations-in-SQL-and-Hadoop) | SQL-equivalent join, grouping, and aggregation | SQLite and Hadoop agreed on 8,420 joined utterances and four category totals. |
+| [Week 4](Week-4:-Finding-Similar-Items) | Shingling, minhash, and LSH | The selected setting recovered 93% of true cross-file near-duplicates; Hadoop/local candidates matched. |
+| [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Join redesign and scaling | A map-side join removed the reducer buffer; the Hadoop/SQLite median gap narrowed to about 9% at 2 GiB. |
+| [Week 6](Midsemester-Checkpoint-Repository-Guide) | Repository organization and Git review | Consolidated onboarding, key functions, results, and previously unmerged contributions. |
 
 ## Technical environment
 
-The project uses four UConn-hosted RHEL 9 virtual machines:
+The cluster uses one controller and three workers. The controller runs the
+HDFS NameNode and YARN ResourceManager; workers run HDFS DataNodes and YARN
+NodeManagers. Each VM has four virtual CPUs, 8 GB of RAM, and separate system
+and Hadoop data storage. HDFS stores and replicates data, YARN schedules work,
+and Hadoop Streaming runs the Python mappers and reducers.
 
-- One controller node.
-- Three worker nodes.
-- Four virtual CPUs and 8 GB of memory per VM.
-- A system drive and a separate 1 TB data drive on each VM.
+## Study objectives
 
-The Hadoop architecture includes:
-
-- HDFS NameNode and DataNodes for distributed storage.
-- YARN ResourceManager and NodeManagers for resource allocation.
-- MapReduce for distributed batch processing.
-
-Hadoop is installed on all four machines. The separate data filesystems are mounted, all three storage and compute workers are registered, and the initial distributed acceptance test passed.
-
-## Course resources
-
-The primary textbook is:
-
-- Leskovec, Rajaraman, and Ullman, [Mining of Massive Datasets](http://www.mmds.org/)
-
-Additional resources include:
-
-- The authors' recorded Stanford lectures.
-- Apache Hadoop documentation.
-- UConn SSH and computing documentation.
-- Supplementary Hadoop tutorials and technical references.
-
-## Planned schedule
-
-### Initial phase
-
-- Read Chapters 1 and 2 of *Mining of Massive Datasets*.
-- Establish access to the four VMs.
-- Inspect the supplied Hadoop provisioning script.
-- Verify the current state of each machine.
-- Document the planned architecture and setup process.
-
-### Hadoop and MapReduce phase
-
-- Configure the Hadoop cluster.
-- Load large datasets into HDFS.
-- Implement MapReduce jobs.
-- Measure correctness, performance, scaling, and resource utilization.
-- Perform controlled stress tests.
-
-### Advanced-topic phase
-
-Later work may include:
-
-- Large-scale clustering.
-- Similarity search.
-- Streaming algorithms.
-- XGBoost, Extra Trees, or other scalable machine-learning techniques.
-
-The final topics will be selected based on the initial results and project interests.
+- Explain distributed storage, replication, parallel execution, and recovery.
+- Implement and verify MapReduce algorithms.
+- Compare local and distributed processing for correctness and runtime.
+- Apply relational operations and similarity-search methods at increasing scale.
+- Document reproducible evidence, limitations, and responsible AI use.
 
 ## Deliverables
 
-The independent study will produce:
-
-- A developed GitHub repository containing working code.
-- Code that runs MapReduce and selected machine-learning algorithms on the VMs.
-- A Wiki documenting concepts, setup procedures, experiments, and results.
-- Regular GitHub and Wiki contributions throughout the semester.
-- A final written report summarizing the experiments and lessons learned.
-- Weekly meetings with the faculty supervisor.
+- Working, reviewed code in the GitHub repository.
+- A Wiki explaining concepts, implementations, and results.
+- Regular Git and Wiki contributions.
+- A final written report summarizing experiments and lessons learned.
 
 ## Documentation policy
 
-This public repository and Wiki must not contain:
-
-- Passwords or Duo codes.
-- Private or public SSH keys tied to individual users.
-- NetIDs or other personal identifiers.
-- Internal IP addresses or server fingerprints.
-- Authentication transcripts.
-- Sensitive administrative information.
+This public repository and Wiki must not contain passwords, Duo codes, SSH
+keys, NetIDs, internal addresses, server fingerprints, authentication
+transcripts, large datasets, or sensitive administrative information.
