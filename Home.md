@@ -29,6 +29,7 @@ New readers can understand and test the repository without cluster access:
 | [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4:-Finding-Similar-Items) | Shingling, minhash, and LSH | The selected setting recovered 93% of true cross-file near-duplicates; Hadoop/local candidates matched. |
 | [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Join redesign and scaling | A map-side join removed the reducer buffer; the Hadoop/SQLite median gap narrowed to about 9% at 2 GiB. |
 | [Week 6](Midsemester-Checkpoint-Repository-Guide) | Repository organization and Git review | Consolidated onboarding, key functions, results, and previously unmerged contributions. |
+| [Week 7](Week-7:-Mining-Data-Streams) | Streaming sketches and bounded Hadoop design | Four streaming summaries were verified locally; live FM submission awaits a student-writable HDFS directory. |
 
 ## Technical environment
 
@@ -43,7 +44,7 @@ and Hadoop Streaming runs the Python mappers and reducers.
 - Explain distributed storage, replication, parallel execution, and recovery.
 - Implement and verify MapReduce algorithms.
 - Compare local and distributed processing for correctness and runtime.
-- Apply relational operations and similarity-search methods at increasing scale.
+- Apply relational operations, similarity-search, and streaming methods.
 - Document reproducible evidence, limitations, and responsible AI use.
 
 ## Deliverables
