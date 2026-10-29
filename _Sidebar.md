@@ -7,7 +7,7 @@
 - [Week 4: Similar Items](https://github.com/batmandoescalc/big_data/wiki/Week-4:-Finding-Similar-Items)
 - [Week 5: Scaling](Week-5-Scaling-Join-Design-and-Runtime-Investigation)
 - [Week 6: Midsemester Checkpoint](Midsemester-Checkpoint-Repository-Guide)
-- [Week 7: Data Streams](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining Data Streams)
+- [Week 7: Data Streams](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams)
 
 ### Repository
 

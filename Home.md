@@ -29,7 +29,7 @@ New readers can understand and test the repository without cluster access:
 | [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4:-Finding-Similar-Items) | Shingling, minhash, and LSH | The selected setting recovered 93% of true cross-file near-duplicates; Hadoop/local candidates matched. |
 | [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Join redesign and scaling | A map-side join removed the reducer buffer; the Hadoop/SQLite median gap narrowed to about 9% at 2 GiB. |
 | [Week 6](Midsemester-Checkpoint-Repository-Guide) | Repository organization and Git review | Consolidated onboarding, key functions, results, and previously unmerged contributions. |
-| [Week 7](Week-7:-Mining-Data-Streams) | Streaming sketches and bounded Hadoop design | Four streaming summaries were verified locally; live FM submission awaits a student-writable HDFS directory. |
+| [Week 7](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams) | Streaming sketches and bounded Hadoop design | Four streaming summaries were verified locally; live FM submission awaits a student-writable HDFS directory. |
 
 ## Technical environment
 
