@@ -85,5 +85,5 @@ did not create or control this permission model, so the administrator must be
 identified or contacted; we will not bypass permissions with the Hadoop
 service account.
 
-See the repository [Week 7 README](../week-07/README.md) for commands, test
+See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/dev/week-07/README.md) for commands, test
 coverage, limitations, and reproduction details.
