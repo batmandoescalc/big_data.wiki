@@ -30,6 +30,7 @@ New readers can understand and test the repository without cluster access:
 | [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Join redesign and scaling | A map-side join removed the reducer buffer; the Hadoop/SQLite median gap narrowed to about 9% at 2 GiB. |
 | [Week 6](Midsemester-Checkpoint-Repository-Guide) | Repository organization and Git review | Consolidated onboarding, key functions, results, and previously unmerged contributions. |
 | [Week 7](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams) | Streaming sketches and bounded Hadoop design | Four streaming summaries were verified locally; live FM submission awaits a student-writable HDFS directory. |
+| [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic) | Streaming sketches on a real day of Wikipedia traffic | All four sketches ran on 135M real lines on the head node; DGIM 4.6.6 cut worst error from 48% to 10%; Week 7 DGIM bug fixed. |
 
 ## Technical environment
 

@@ -8,6 +8,7 @@
 - [Week 5: Scaling](Week-5-Scaling-Join-Design-and-Runtime-Investigation)
 - [Week 6: Midsemester Checkpoint](Midsemester-Checkpoint-Repository-Guide)
 - [Week 7: Data Streams](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams)
+- [Week 8: Wikipedia Streams](https://github.com/batmandoescalc/big_data/wiki/Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic)
 
 ### Repository
 
