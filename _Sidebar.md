@@ -9,6 +9,7 @@
 - [Week 6: Midsemester Checkpoint](Midsemester-Checkpoint-Repository-Guide)
 - [Week 7: Data Streams](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams)
 - [Week 8: Wikipedia Streams](https://github.com/batmandoescalc/big_data/wiki/Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic)
+- [Week 9: Memory and Shared Jobs](https://github.com/batmandoescalc/big_data/wiki/Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs)
 
 ### Repository
 
