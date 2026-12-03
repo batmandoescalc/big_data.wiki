@@ -32,6 +32,7 @@ New readers can understand and test the repository without cluster access:
 | [Week 7](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams) | Streaming sketches and bounded Hadoop design | Four streaming summaries were verified locally, and the bounded FM registers matched exactly through live HDFS/YARN. |
 | [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic) | Streaming sketches on a real day of Wikipedia traffic | All four sketches within their bounds on 135M real lines; on the cluster the exact count shuffled 2,850x more data than FM; DGIM 4.6.6 cut worst error from 48% to 10%. |
 | [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs) | Memory capacity and shared Hadoop jobs | A worker fills at about 50M exact keys (estimate); two students submitting together work up to 4 each; at 30 jobs the head node runs out of memory first. |
+| [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot) | Reproducible topic-based Wikipedia datasets and assignment design | Two focused datasets were built; volcanoes rebuilt byte-for-byte and produced the same 365 LSH candidates locally and through Hadoop. |
 
 ## Technical environment
 
