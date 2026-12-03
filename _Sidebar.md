@@ -10,6 +10,7 @@
 - [Week 7: Data Streams](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams)
 - [Week 8: Wikipedia Streams](https://github.com/batmandoescalc/big_data/wiki/Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic)
 - [Week 9: Memory and Shared Jobs](https://github.com/batmandoescalc/big_data/wiki/Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs)
+- [Week 10: Wikipedia Datasets and Hadoop Assignment Pilot](https://github.com/batmandoescalc/big_data/wiki/Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot)
 
 ### Repository
 
