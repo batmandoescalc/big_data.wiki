@@ -14,9 +14,32 @@ dataset through the real Hadoop cluster.
 The Week 10 work is currently under review in pull requests
 [#31](https://github.com/batmandoescalc/big_data/pull/31),
 [#32](https://github.com/batmandoescalc/big_data/pull/32), and
-[#33](https://github.com/batmandoescalc/big_data/pull/33). The measured findings
-and remaining decisions are tracked in
+[#33](https://github.com/batmandoescalc/big_data/pull/33). The measured findings are recorded in the now-closed
 [#30](https://github.com/batmandoescalc/big_data/issues/30).
+
+## Current follow-up
+
+[Issue #34](https://github.com/batmandoescalc/big_data/issues/34) adds a student
+notebook: retrieve a selected dataset from the VMs, verify it, then analyze the
+local copy. The Hadoop pilot below remains a completed historical experiment,
+not a requirement to run analytics remotely in the new notebook. The shared
+course download location is still pending. See [student access](Student-Notebook-and-Data-Access).
+
+## Wikipedia size: correct the scope
+
+The earlier “all Wikipedia is about 20–30 GB” conclusion was too broad: it
+mixed a cleaned English-text snapshot or compressed download with all revision
+history. Wikimedia documents about **31 TB uncompressed for English Wikipedia
+revision history in June 2025**. Current-only exports and history exports are
+different products; compressed XML and normalized text also have different sizes.
+See [Wikimedia's size explanation](https://meta.wikimedia.org/wiki/Data_dumps/Dumps_sizes_and_growth)
+and [current versus history exports](https://wikitech.wikimedia.org/wiki/MediaWiki_Content_File_Exports).
+
+Also, different topic datasets can overlap. Their combined bytes can exceed one
+unique source corpus without fabricating data. The measured small samples do
+not prove that 100 one-GiB topics are impossible; they also do not prove such a
+collection is practical. A scale claim needs an explicit snapshot, representation,
+overlap rule and measurement. Max is checking the repository's related claims.
 
 ## What was asked and what we found
 
@@ -24,7 +47,7 @@ and remaining decisions are tracked in
 | --- | --- | --- |
 | Can article text be selected by topic? | Yes. A topic starts with a Wikipedia category and follows subcategories to a fixed depth. | Tested with machine learning and volcanoes. |
 | Can the dataset be rebuilt after a VM reset? | Yes. A saved manifest records exact Wikipedia revision IDs and hashes. | Volcanoes rebuilt byte-for-byte on the Hadoop controller. |
-| Can every student receive a different 1 GiB topic? | Not realistically. Focused topics measured about 15-20 MB, and 100 GiB would be about five times all English Wikipedia text. | The large target should be redesigned. |
+| Can every student receive a different 1 GiB topic? | Not established. The two bounded samples measured 14.6 and 18.5 MB. Availability depends on topic selection, source representation, and permitted overlap. | No 1 GiB topic build was tested. |
 | What should students do with the articles? | Use word shingles, MinHash, and LSH to find possible near-duplicate articles. | Assignment workflow designed; cluster pilot completed with instructor reference code. |
 | Do local and Hadoop results agree? | Yes for the same LSH pipeline. | Both produced 365 candidate pairs for volcanoes. |
 
@@ -54,7 +77,7 @@ the main student exercise.
 ## Noah's work: designing the assignment
 
 Noah's work is in [PR #31](https://github.com/batmandoescalc/big_data/pull/31)
-and its [`week-10/README.md`](https://github.com/batmandoescalc/big_data/blob/noah/week-10-wikipedia-assignment/week-10/README.md).
+and its [`week-10/README.md`](https://github.com/batmandoescalc/big_data/blob/dev/week-10/README.md).
 
 ### A clear student task
 
@@ -199,7 +222,7 @@ It does **not** demonstrate that:
 - two topics have completed the full Hadoop path; or
 - many students can run this assignment simultaneously.
 
-## Decisions and work still open
+## Decisions and work still open despite issue #30 being closed
 
 1. **Final size rule.** The original 100-500 article and 25-100 MiB targets do
    not fit the measurements. A small teaching fixture and a larger Hadoop
@@ -227,7 +250,6 @@ It does **not** demonstrate that:
 - [PR #31: Noah's assignment design](https://github.com/batmandoescalc/big_data/pull/31)
 - [PR #32: Max's topic-dataset builder](https://github.com/batmandoescalc/big_data/pull/32)
 - [PR #33: Max's cluster pilot](https://github.com/batmandoescalc/big_data/pull/33)
-- [Plain answer about dataset feasibility](https://github.com/batmandoescalc/big_data/blob/max/week-10-wikipedia-article-sample/week-10/docs/question-1-answer.md)
-- [Measured sample sizes and estimates](https://github.com/batmandoescalc/big_data/blob/max/week-10-wikipedia-article-sample/week-10/docs/sample-results.md)
-- [Cluster pilot instructions and results](https://github.com/batmandoescalc/big_data/blob/max/week-10-cluster-pilot/week-10/docs/cluster-pilot.md)
-
+- [Plain answer about dataset feasibility](https://github.com/batmandoescalc/big_data/blob/dev/week-10/docs/question-1-answer.md)
+- [Measured sample sizes and estimates](https://github.com/batmandoescalc/big_data/blob/dev/week-10/docs/sample-results.md)
+- [Cluster pilot instructions and results](https://github.com/batmandoescalc/big_data/blob/dev/week-10/docs/cluster-pilot.md)

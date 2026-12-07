@@ -1,5 +1,12 @@
 # Week 2: Examples of MapReduce Algorithms
 
+**Finding:** Counted 355,040 word occurrences and 8,184 distinct words; every count matched an independent local scan.
+
+**Read with this limit:** A 2.2 MB correctness demonstration, not a large-data speed or failure-recovery benchmark.
+
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 ## Week 2 objectives
 
 - Review Section 2.3 of *Mining of Massive Datasets* ("Algorithms Using MapReduce").

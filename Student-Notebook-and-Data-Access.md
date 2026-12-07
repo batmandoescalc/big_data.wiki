@@ -1,0 +1,74 @@
+# Student notebook: VM storage, local analysis
+
+## The intended workflow
+
+1. An instructor prepares a versioned topic dataset on the university VMs.
+2. The student connects using their own authorized account and downloads it.
+3. The notebook verifies the manifest, byte size, SHA-256, article count and IDs.
+4. Analytics run on the student's computer using that verified local copy.
+
+The VM is the source of the files; downloading them is not running a Hadoop
+job. HDFS and a VM's Linux filesystem are different: use the configured source
+kind so the notebook reads the intended location.
+
+## Start here
+
+- [Setup and access instructions](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/README.md)
+- [Student starter notebook](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/notebooks/student.ipynb)
+- [Instructor answer key](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/notebooks/instructor-key.ipynb)
+- [Work and integration checklist](https://github.com/batmandoescalc/big_data/issues/34)
+
+These links are to the draft notebook branch, not a merged release. The key is
+for instructors: omit it from the student distribution until solutions are
+released. A public repository cannot hide an answer key from students.
+
+## What works without a VM
+
+The starter includes four original synthetic records with duplicate,
+near-duplicate and unrelated sentences. Its access cell works without any
+network connection. Students fill in tokenization, word shingling and exact
+Jaccard functions. An unfinished notebook says **INCOMPLETE**, not PASS.
+
+The completed key gives six article pairs: one scores 1.0, two score 0.75,
+and three score 0.0. Three meet a 0.5 threshold. This teaches a hand-checkable
+baseline before adding approximate MinHash/LSH. It is not Wikipedia accuracy
+evidence and does not reuse the Week 10 total of 365 LSH candidates as an answer.
+
+## What VM access requires
+
+The instructor supplies the approved network instructions, account/SSH alias,
+dataset source kind, readable versioned path and trusted expected dataset ID/hash.
+Connection details stay in private SSH configuration or local environment
+variables; never in a committed notebook. Test SSH in a terminal first and
+verify a new host fingerprint through trusted university instructions.
+
+Key/agent authentication supports a notebook's noninteractive download cell.
+Password-only users enter their password in their own interactive terminal,
+download approved VM files there, and load the verified local directory. A
+password is never requested or stored by the notebook.
+
+The helper caps data at 64 MiB and analysis at 30 records for the all-pairs
+baseline. For four records there are six pairs; for n records there are
+n(n-1)/2. Do not apply this exact baseline indiscriminately to a full dump.
+
+## Shared storage is still pending
+
+The December 7 access check confirmed Noah's SSH key works. Both student HDFS
+homes are private, and Noah cannot traverse Max's topic dataset path. Thus the
+December 3 private-account pilot did **not** establish shared student access.
+We can validate a tiny fixture through Noah's account now; Max will provide an
+approved shared read-only source and we will rerun the same notebook against it.
+No private permissions were broadened for this template.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| SSH timeout | Approved network, hostname and university access instructions; it does not prove a server crash. |
+| Unknown host key | Verify the fingerprint in a terminal using trusted instructions; do not disable host checking. |
+| Permission denied | Correct account/key and read/traverse rights on the supplied path. A private owner's home is not shared. |
+| File missing | VM file versus HDFS path, source kind, version and the two expected filenames. |
+| SHA-256/count mismatch | Stop and ask the instructor; do not silently teach from altered bytes. |
+| INCOMPLETE | Finish the marked student functions and rerun their checks. |
+
+For the complete manifest contract and restore evidence, see [Week 10](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot).

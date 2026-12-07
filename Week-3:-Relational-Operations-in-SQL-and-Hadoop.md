@@ -1,5 +1,12 @@
 # Week 3: Relational Operations in SQL and Hadoop
 
+**Finding:** SQLite and Hadoop agreed on 8,420 joined rows and all four category totals.
+
+**Read with this limit:** Two-job Hadoop startup dominated this small input; a reducer-order bug led to the later Week 5 join redesign.
+
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 ## Objectives
 
 - Apply the natural-join and grouping/aggregation ideas from MMDS Section 2.3.
@@ -67,7 +74,7 @@ However, buffering is not ideal for a scalable join: a popular key could force o
 
 ## Runtime interpretation
 
-SQLite completed the Apollo query in approximately 0.1 seconds, while the original two-job Hadoop pipeline took approximately 95.34 seconds. This does not mean Hadoop is incorrect or universally slower. The Apollo input was only about 2.2 MB, so it was too small to offset Hadoop's fixed costs: two YARN submissions, container/JVM/Python startup, shuffle and sort phases, an intermediate HDFS write/read, and reducers.
+SQLite completed the full Apollo command in approximately 0.20 seconds, while the original two-job Hadoop pipeline took approximately 95.34 seconds. This does not mean Hadoop is incorrect or universally slower. The Apollo input was only about 2.2 MB, so it was too small to offset Hadoop's fixed costs: two YARN submissions, container/JVM/Python startup, shuffle and sort phases, an intermediate HDFS write/read, and reducers.
 
 The Week 5 one-job map-side version removed a YARN submission and the intermediate HDFS output. It matched SQLite exactly and took approximately 46.59 seconds. This supports the conclusion that much of the original time was fixed distributed-system overhead rather than computation on the transcript itself.
 
@@ -81,7 +88,7 @@ The Week 5 one-job map-side version removed a YARN submission and the intermedia
 | Hadoop grouping and aggregation | 46.369373 seconds |
 | Hadoop full two-job pipeline | 95.340955 seconds |
 
-The input is only about one megabyte. Hadoop's process startup, YARN scheduling, container allocation, and shuffle overhead dominate this run. SQLite uses one local process. These measurements demonstrate behavior and overhead; they do not establish how either system scales.
+This is a small Apollo relational input derived from the transcript, not a large-data benchmark. Hadoop's process startup, YARN scheduling, container allocation, and shuffle overhead dominate this run. SQLite uses one local process. These measurements demonstrate behavior and overhead; they do not establish how either system scales.
 
 ## Section 2.4 research
 

@@ -1,5 +1,12 @@
 # Week 7: Mining Data Streams
 
+**Finding:** FM registers matched exactly between a bounded local run and Hadoop; corrected DGIM reports 38 versus 35 exact.
+
+**Read with this limit:** Fixed logical sketch state does not equal total Python-process memory; these runs are correctness demonstrations.
+
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 ## What we studied
 
 Chapter 4 asks how to answer useful questions when data arrives continuously
@@ -28,10 +35,10 @@ bits. FM estimates 4.298, AMS estimates 22.75, and DGIM returns 4.
 
 On a 10,000-event, 1,000-user stream, FM estimated 1,015.6 distinct users
 (1.56% error) with a 128-byte logical register array.  AMS estimated the
-second moment within 0.22% using a fixed 1,024-byte logical summary.  DGIM
-estimated 46 recent error events where the exact count was 35; that larger
-percentage error is expected for a rare-event approximate sliding-window
-question and must be reported honestly.
+second moment within 0.22% using a fixed 1,024-byte logical summary.  After the Week 8 boundary-bucket fix, DGIM estimated **38 recent error events**
+where the exact count was **35** (8.57% error). The historical implementation
+reported 46 (31.43% error); that was corrected rather than treated as the current
+answer. The [Week 8 bug analysis](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic#4-a-bug-this-found-in-week-7) explains why.
 
 ## Repeated size check
 
@@ -95,5 +102,5 @@ exactly: both estimated 1,015.6266 distinct users versus 1,000 exact. The job
 succeeded in 27 seconds, and its output had no missing replicas or corrupt
 blocks.
 
-See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/dev/week-07/README.md) for commands, test
+The restored live-run account is in [PR #31](https://github.com/batmandoescalc/big_data/pull/31), still under review. See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/noah/week-10-wikipedia-assignment/week-07/README.md) for commands, test
 coverage, limitations, and reproduction details.

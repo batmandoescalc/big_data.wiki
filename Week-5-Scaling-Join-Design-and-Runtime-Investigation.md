@@ -1,5 +1,12 @@
 # Week 5: Scaling, Join Design, and Runtime Investigation
 
+**Finding:** The measured Hadoop/SQLite ratio narrowed from 419.7x to 1.09x between 2 MiB and 2 GiB, with equal outputs.
+
+**Read with this limit:** No speed crossover or several-hundred-GB benchmark was measured.
+
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 ## Goal
 
 Week 5 investigated why SQLite completed the small Apollo relational query almost instantly while the original two-job Hadoop version took about 95 seconds. The work improved the join design, introduced shared timing evidence, and measured the same query on larger authentic Wikipedia samples.
@@ -48,7 +55,7 @@ A practical next step is either an overnight/parallel Wikipedia transformation o
 
 ## Spark estimate
 
-Spark was not installed. It may help a future multi-stage pipeline by reusing executors, broadcasting the tiny lookup table, and avoiding HDFS intermediates. However, a cold Spark-on-YARN job still has startup cost and is unlikely to beat SQLite at 2 MiB. A later Spark 3.5.7 experiment should reuse this exact query and dataset design.
+Spark was not installed. It may help a future multi-stage pipeline by reusing executors, broadcasting the tiny lookup table, and avoiding HDFS intermediates. However, a cold Spark-on-YARN job still has startup cost and is unlikely to beat SQLite at 2 MiB. A future Spark comparison should reuse the same query and input; no Spark result is claimed here. These historical suggestions are separate from the current notebook work.
 
 ## Verification
 

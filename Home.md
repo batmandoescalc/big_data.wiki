@@ -1,64 +1,81 @@
-# CSE 4099 Independent Study
+# Big data: what we built and what we learned
 
-**Deploying Hadoop Clusters and Building Algorithms for Big Data**
+Noah Steinberg and Maxwell Hawksby's CSE 4099 independent study, supervised by
+Matthew Lamoureux. We connected *Mining of Massive Datasets* to reproducible
+experiments on one Hadoop controller and three workers.
 
-This three-credit independent study connects *Mining of Massive Datasets* to a
-four-node Hadoop environment. Noah Steinberg and Maxwell Hawksby collaborate on
-the shared cluster under Professor Matthew Lamoureux while maintaining their
-own areas of emphasis.
+## Start here
 
-## Getting started
+- **Students:** [download VM data and analyze it in a notebook](Student-Notebook-and-Data-Access).
+  The draft includes a network-free example, an unfinished student version and
+  an instructor key. Shared access to the real topic datasets is still pending.
+- **Reviewers:** read the findings below, then follow a weekly page for the
+  method, numbers, interpretation, limitations and evidence.
+- **Code:** [repository on dev](https://github.com/batmandoescalc/big_data/tree/dev),
+  [functions and results index](https://github.com/batmandoescalc/big_data/blob/dev/docs/REPOSITORY_GUIDE.md),
+  [glossary](https://github.com/batmandoescalc/big_data/blob/dev/docs/GLOSSARY.md).
 
-New readers can understand and test the repository without cluster access:
+## Main findings
 
-1. Read the [repository README](https://github.com/batmandoescalc/big_data#readme)
-   for the architecture, safety boundaries, and local test commands.
-2. Use the [repository guide](https://github.com/batmandoescalc/big_data/blob/dev/docs/REPOSITORY_GUIDE.md)
-   to find the important scripts, functions, and results.
-3. Choose a weekly Wiki page below for the full concepts and evidence.
-4. Use authorized university access only for live cluster commands. Never
-   commit credentials, keys, private host details, datasets, or run logs.
-
-## Topic outline
-
-| Week | Topic | Main result |
+| Question | What we found | Why it matters / limit |
 | --- | --- | --- |
-| [Week 1](https://github.com/batmandoescalc/big_data/wiki/Week-1:-Distributed-File-Systems-and-MapReduce-Foundations) | Distributed file systems, MapReduce, and SSH | Established the conceptual and access foundation for one controller and three workers. |
-| [Week 2](https://github.com/batmandoescalc/big_data/wiki/Week-2:-Examples-of-MapReduce-Algorithms) | Hadoop setup and word count | Counted 355,040 Apollo word occurrences and 8,184 distinct words, matching an independent local scan. |
-| [Week 3](https://github.com/batmandoescalc/big_data/wiki/Week-3:-Relational-Operations-in-SQL-and-Hadoop) | SQL-equivalent join, grouping, and aggregation | SQLite and Hadoop agreed on 8,420 joined utterances and four category totals. |
-| [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4:-Finding-Similar-Items) | Shingling, minhash, and LSH | The selected setting recovered 93% of true cross-file near-duplicates; Hadoop/local candidates matched. |
-| [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Join redesign and scaling | A map-side join removed the reducer buffer; the Hadoop/SQLite median gap narrowed to about 9% at 2 GiB. |
-| [Week 6](Midsemester-Checkpoint-Repository-Guide) | Repository organization and Git review | Consolidated onboarding, key functions, results, and previously unmerged contributions. |
-| [Week 7](https://github.com/batmandoescalc/big_data/wiki/Week-7:-Mining-Data-Streams) | Streaming sketches and bounded Hadoop design | Four streaming summaries were verified locally, and the bounded FM registers matched exactly through live HDFS/YARN. |
-| [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic) | Streaming sketches on a real day of Wikipedia traffic | All four sketches within their bounds on 135M real lines; on the cluster the exact count shuffled 2,850x more data than FM; DGIM 4.6.6 cut worst error from 48% to 10%. |
-| [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs) | Memory capacity and shared Hadoop jobs | A worker fills at about 50M exact keys (estimate); two students submitting together work up to 4 each; at 30 jobs the head node runs out of memory first. |
-| [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot) | Reproducible topic-based Wikipedia datasets and assignment design | Two focused datasets were built; volcanoes rebuilt byte-for-byte and produced the same 365 LSH candidates locally and through Hadoop. |
+| Does distributed execution produce the same answers? | Apollo word count and relational totals matched independent local references. | Correctness first; a tiny dataset does not prove a speed advantage. [Weeks 2](Week-2:-Examples-of-MapReduce-Algorithms) / [3](Week-3:-Relational-Operations-in-SQL-and-Hadoop). |
+| When does Hadoop overhead matter less? | For one query, SQLite/Hadoop medians were 0.109/45.846 s at 2 MiB and 56.298/61.219 s at 2 GiB. | The gap narrowed; no crossover was measured. [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation). |
+| Can LSH reduce comparisons? | On Apollo windows, the chosen setting recovered 93% of exact near-duplicate pairs; raw candidate precision was 39.2%. | Verify candidates with exact Jaccard; LSH can miss pairs. [Week 4](Week-4:-Finding-Similar-Items). |
+| What does approximation save? | On one day of pageviews, FM took 143 s versus 231 s and shuffled about 0.95 MB versus 2.71 GB, with 3.26% count error. | Measured workload/configuration; approximation has an accuracy cost. [Week 8](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic). |
+| What limits a burst of submissions? | At 30 submitted jobs, controller available RAM fell to about 351 MB and safety guards stopped the round. | Client processes outside YARN matter; smaller rounds observed at most two running jobs. No VM crash is claimed. [Week 9](Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs). |
+| Can topic datasets survive a VM reset? | Two article datasets were built; volcanoes rebuilt byte-for-byte and yielded the same 365 LSH candidates locally and in Hadoop. | One topic/account completed the cluster path; candidate accuracy and shared access were not established. [Week 10](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot). |
 
-## Technical environment
+## Current work and what is unfinished
 
-The cluster uses one controller and three workers. The controller runs the
-HDFS NameNode and YARN ResourceManager; workers run HDFS DataNodes and YARN
-NodeManagers. Each VM has four virtual CPUs, 8 GB of RAM, and separate system
-and Hadoop data storage. HDFS stores and replicates data, YARN schedules work,
-and Hadoop Streaming runs the Python mappers and reducers.
+Updated **December 7, 2026**. [Issue #34](https://github.com/batmandoescalc/big_data/issues/34) tracks the notebook and
+Wiki cleanup (Noah), plus GitHub cleanup, dataset access and Wikipedia-size
+clarification (Max). The intended new flow is **VM storage → download → local
+analytics**. It complements the historical Hadoop work.
 
-## Study objectives
+- Week 8 and Week 9 PRs #23/#25 are merged into `dev`.
+- Week 10 PRs [#31](https://github.com/batmandoescalc/big_data/pull/31), [#32](https://github.com/batmandoescalc/big_data/pull/32) and [#33](https://github.com/batmandoescalc/big_data/pull/33)
+  remain unmerged; #31 is a draft. Draft-branch links are labeled as such.
+- The year-of-pageviews task was not completed; issue #24 records it as
+  superseded. It is not a scheduled requirement for this notebook.
+- Topic quality, final format/size decisions, shared read-only access and
+  off-VM backup remain to be resolved. No 1 GiB topic dataset was demonstrated.
+- “Wikipedia is only 20–30 GB” is an incorrect generalization. Current text,
+  compressed dumps and full revision history are different products; see the
+  [scope correction](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope).
 
-- Explain distributed storage, replication, parallel execution, and recovery.
-- Implement and verify MapReduce algorithms.
-- Compare local and distributed processing for correctness and runtime.
-- Apply relational operations, similarity-search, and streaming methods.
-- Document reproducible evidence, limitations, and responsible AI use.
+## Explore the study
 
-## Deliverables
+| Week | What the page explains |
+| --- | --- |
+| [1: Foundations](Week-1:-Distributed-File-Systems-and-MapReduce-Foundations) | Replication, tasks, shuffle, failure recovery and the original SSH setup. |
+| [2: Word count](Week-2:-Examples-of-MapReduce-Algorithms) | Token rules, Python mapper/reducer and 355,040 occurrences / 8,184 distinct words. |
+| [3: Relational operations](Week-3:-Relational-Operations-in-SQL-and-Hadoop) | Join/group/aggregate, 8,420 matched utterances and why reducer value order mattered. |
+| [4: Similarity search](Week-4:-Finding-Similar-Items) | Shingles, MinHash, LSH, exact reference, accuracy tradeoffs and the Hadoop comparison. |
+| [5: Scaling](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Map-side join redesign, controlled input sizes and repeated runtime measurements. |
+| [6: Repository checkpoint](Midsemester-Checkpoint-Repository-Guide) | Organization, reproducibility and reviewed Git workflow at the midsemester checkpoint. |
+| [7: Streaming summaries](Week-7:-Mining-Data-Streams) | Bloom, FM, AMS, corrected DGIM and the live FM merge check. |
+| [8: Real pageview traffic](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic) | Four sketch/exact comparisons, runtime/memory, shuffle reduction and DGIM correction. |
+| [9: Memory and shared jobs](Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs) | Capped exact-set growth, queueing and controller pressure during shared submissions. |
+| [10: Topic dataset pilot](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot) | Article acquisition, manifests, reset recovery and measured pilot limitations. |
+| [11: Student access](Student-Notebook-and-Data-Access) | Notebook setup, verified download, local analytics and expected fixture results. |
 
-- Working, reviewed code in the GitHub repository.
-- A Wiki explaining concepts, implementations, and results.
-- Regular Git and Wiki contributions.
-- A final written report summarizing experiments and lessons learned.
+## How to read the evidence
 
-## Documentation policy
+Each experiment separates input preparation, correctness and measured runtime.
+An estimate is labeled as an estimate; an untested follow-up is not a result.
+Local/Hadoop equality establishes implementation agreement, not automatically
+the accuracy of an approximate algorithm. Logical sketch bytes, process RSS,
+compressed file size and uncompressed content bytes are different quantities.
 
-This public repository and Wiki must not contain passwords, Duo codes, SSH
-keys, NetIDs, internal addresses, server fingerprints, authentication
-transcripts, large datasets, or sensitive administrative information.
+## Environment and access
+
+The controller coordinates HDFS/YARN; three workers store blocks and execute
+tasks. Historical VMs had four vCPUs and 8 GB RAM each. Their current health and
+free capacity must be checked when needed; old metrics are not a live status.
+Read-only HDFS access and SSH login are separate permissions. Existing machines
+are already provisioned: do not run the fresh-node installer on them.
+
+Public pages contain examples, not private endpoints, NetIDs, keys, credentials
+or authentication logs. Keep downloaded data and executed private notebooks
+out of Git. Course access details belong in trusted private instructions.

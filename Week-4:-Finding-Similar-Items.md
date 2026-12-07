@@ -1,5 +1,12 @@
 # Week 4: Finding Similar Items
 
+**Finding:** The chosen LSH setting found 93% of exact cross-file near-duplicate pairs; Hadoop candidates equaled local candidates.
+
+**Read with this limit:** Raw precision was 39.2%; candidate filtering improves precision but cannot recover missed pairs.
+
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 ## Objectives
 
 - Study MMDS Chapter 3: Jaccard similarity (3.1), shingling (3.2), minhash
@@ -8,7 +15,7 @@
 - Apply them to a real dataset and check the results against exact answers.
 - Run the LSH step on the Hadoop cluster and record runtime.
 
-New to the topic? Start with the [hand-worked walkthrough](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/docs/minhash-lsh-walkthrough.md),
+New to the topic? Start with the [hand-worked walkthrough](https://github.com/batmandoescalc/big_data/blob/dev/week-04/docs/minhash-lsh-walkthrough.md),
 which follows four tiny documents through every step.
 
 ## Dataset
@@ -21,7 +28,7 @@ with small differences. That makes real near-duplicates to find.
 Each file was split into **50-word windows starting every 25 words**, giving
 14,201 windows from 355,040 words. Stride 25 keeps any long, exactly replayed
 passage at Jaccard 0.60 or higher for its best-aligned pair of windows. Stride
-50 could drop it to 0.32. [The dataset notes](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/docs/dataset.md) give the math,
+50 could drop it to 0.32. [The dataset notes](https://github.com/batmandoescalc/big_data/blob/dev/week-04/docs/dataset.md) give the math,
 the stride comparison, and the coverage it costs.
 
 Overlapping windows from the same file share words by construction. They are
@@ -33,12 +40,12 @@ All code is Python standard library only.
 
 | Step | File | What it does |
 | --- | --- | --- |
-| Shingling | [shingle.py](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/scripts/shingle.py) | Week 2 word rules, word or character k-shingles, crc32 hash to 32 bits |
-| Minhash | [minhash.py](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/scripts/minhash.py) | n = 100 rows of h(x) = (a*x + b) mod (2^61 - 1), seeded; exact and estimated Jaccard |
-| LSH | [lsh.py](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/scripts/lsh.py) | b bands of r rows, SHA-1 bucket keys, candidate pairs, threshold (1/b)^(1/r) |
-| Experiment | [find_similar.py](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/scripts/find_similar.py) | Windows, ground truth, evaluation, top pairs |
-| Chart | [plot_scurve.py](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/scripts/plot_scurve.py) | S-curve PNG, or a table without matplotlib |
-| Hadoop | [scripts/hadoop/](https://github.com/batmandoescalc/big_data/tree/max/week-04-minhash-lsh/week-04/scripts/hadoop) | Banding job, dedupe job, launcher |
+| Shingling | [shingle.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/shingle.py) | Week 2 word rules, word or character k-shingles, crc32 hash to 32 bits |
+| Minhash | [minhash.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/minhash.py) | n = 100 rows of h(x) = (a*x + b) mod (2^61 - 1), seeded; exact and estimated Jaccard |
+| LSH | [lsh.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/lsh.py) | b bands of r rows, SHA-1 bucket keys, candidate pairs, threshold (1/b)^(1/r) |
+| Experiment | [find_similar.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/find_similar.py) | Windows, ground truth, evaluation, top pairs |
+| Chart | [plot_scurve.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/plot_scurve.py) | S-curve PNG, or a table without matplotlib |
+| Hadoop | [scripts/hadoop/](https://github.com/batmandoescalc/big_data/tree/dev/week-04/scripts/hadoop) | Banding job, dedupe job, launcher |
 
 Shingle hashes use crc32, never Python's built-in `hash()`. That function is
 salted per process, so two Hadoop tasks would hash the same shingle
@@ -63,7 +70,7 @@ Word 3-shingles, n = 100, on all 175,375 pairs with exact Jaccard 0.10 or more:
 | 1/sqrt(n) | 0.100 |
 | Pairs with error within 1/sqrt(n) | 99.6% |
 
-1/sqrt(n) is a loose upper bound. The exact standard deviation is
+1/sqrt(n) is a loose error scale, not a guaranteed bound for every estimate. For independent ideal MinHash samples, the standard deviation is
 sqrt(J(1-J)/n), which is largest (0.05) at J = 0.5. Measured error tracks it:
 
 | Exact Jaccard | Pairs | RMSE | sqrt(J(1-J)/n) at bin middle |
@@ -198,7 +205,7 @@ seconds went to starting JVMs, asking YARN for containers, and shuffling. An
 identical earlier run took 49.5 s and 55.2 s for the two jobs, so the timings
 vary by 10 to 20 s per job. On 2.2 MB these numbers measure Hadoop's fixed
 overhead, as in Week 3. They do not show how either approach scales.
-[The example run log](https://github.com/batmandoescalc/big_data/blob/max/week-04-minhash-lsh/week-04/docs/example-run-log.txt) has the full timing record.
+[The example run log](https://github.com/batmandoescalc/big_data/blob/dev/week-04/docs/example-run-log.txt) has the full timing record.
 
 ## Limitations
 
@@ -211,7 +218,7 @@ overhead, as in Week 3. They do not show how either approach scales.
   seeds.
 - Small data: correctness evidence, not a performance benchmark.
 
-## Improvments with AI
+## Verification and AI-assisted work
 
 - Every script maps to a section of MMDS Chapter 3 or a stated assignment step.
 - Exact Jaccard over every pair that shares a shingle is the oracle; no

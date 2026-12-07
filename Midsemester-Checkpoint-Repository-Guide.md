@@ -1,5 +1,8 @@
 # Midsemester Checkpoint: Repository Guide
 
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 This checkpoint pauses new experiments and organizes the independent study so
 a new reader can answer three questions: What was studied? Which code performs
 each task? What did each experiment show?

@@ -1,5 +1,12 @@
 # Week 1: Distributed File Systems and MapReduce Foundations
 
+**Finding:** Established SSH and the conceptual model for one controller and three workers.
+
+**Read with this limit:** This page describes the pre-installation week; the cluster was installed in Week 2.
+
+> Historical experiment: results below describe the stated run, not a live
+> cluster-health check. See [Home](Home) for the current student workflow.
+
 ## Week 1 objectives
 
 The first week focused on:
@@ -163,6 +170,6 @@ Formatting the HDFS NameNode is potentially destructive and should only occur af
 
 ## Week 1 outcome
 
-Week 1 established the conceptual and access foundation for the project. All four VMs are reachable through SSH, but the Hadoop installation has intentionally not begun.
+Week 1 established the conceptual and access foundation for the project. At the end of Week 1, SSH had been verified on all four VMs and installation had not begun. Hadoop was installed and validated in Week 2; these preparation notes are historical, not instructions to reprovision the current cluster.
 
-The next phase should perform a read-only inventory of the nodes and reconcile the provisioning script's assumptions with the actual environment before making system changes.
+The next phase at that time was a read-only inventory before installation. Today, use the [student data-access guide](Student-Notebook-and-Data-Access) for the notebook workflow; do not rerun the fresh-node installer.
