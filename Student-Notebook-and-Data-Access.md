@@ -18,7 +18,7 @@ kind so the notebook reads the intended location.
 - [Instructor answer key](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/notebooks/instructor-key.ipynb)
 - [Work and integration checklist](https://github.com/batmandoescalc/big_data/issues/34)
 
-These links are to the draft notebook branch, not a merged release. The key is
+These links are to [draft PR #35](https://github.com/batmandoescalc/big_data/pull/35), not a merged release. The key is
 for instructors: omit it from the student distribution until solutions are
 released. A public repository cannot hide an answer key from students.
 
@@ -56,7 +56,8 @@ n(n-1)/2. Do not apply this exact baseline indiscriminately to a full dump.
 The December 7 access check confirmed Noah's SSH key works. Both student HDFS
 homes are private, and Noah cannot traverse Max's topic dataset path. Thus the
 December 3 private-account pilot did **not** establish shared student access.
-We can validate a tiny fixture through Noah's account now; Max will provide an
+The fixture download passed through Noah's VM-filesystem and HDFS paths, and the
+completed notebook passed its expected-answer checks. Max will provide an
 approved shared read-only source and we will rerun the same notebook against it.
 No private permissions were broadened for this template.
 

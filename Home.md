@@ -28,6 +28,8 @@ experiments on one Hadoop controller and three workers.
 
 ## Current work and what is unfinished
 
+[Draft notebook PR #35](https://github.com/batmandoescalc/big_data/pull/35) contains the tested student starter, instructor key and access helper.
+
 Updated **December 7, 2026**. [Issue #34](https://github.com/batmandoescalc/big_data/issues/34) tracks the notebook and
 Wiki cleanup (Noah), plus GitHub cleanup, dataset access and Wikipedia-size
 clarification (Max). The intended new flow is **VM storage → download → local
