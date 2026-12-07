@@ -17,7 +17,7 @@ Code and full numbers: [`week-08/` README](https://github.com/batmandoescalc/big
 | --- | --- | --- |
 | Find a dataset to test the streaming algorithms | ✅ One day of Wikipedia pageviews, 1.19 GB | [Dataset](#dataset) |
 | Run them, check the outputs, say what they tell us | ✅ All four compared with exact references; report the observed error | [Results](#1-every-sketch-against-the-exact-answer) |
-| How many GB it takes to crash the VMs (memory) | ✅ Moved to Week 9 (Noah) | [Week 9](Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs) |
+| How many GB it takes to crash the VMs (memory) | ✅ Moved to Week 9 (Noah) | [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs) |
 | Section 4.6.6: reduce DGIM's error | ✅ Worst error 48% to 10% | [DGIM 4.6.6](#3-dgim-466-worst-error-48-to-10) |
 | Our follow-up plan: exact job, real-cluster runner, full-day timing on one machine, cleanup | ✅ All four done | [Sketch vs exact on the cluster](#2-sketch-vs-exact-on-the-real-cluster) |
 

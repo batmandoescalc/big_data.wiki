@@ -72,4 +72,4 @@ No private permissions were broadened for this template.
 | SHA-256/count mismatch | Stop and ask the instructor; do not silently teach from altered bytes. |
 | INCOMPLETE | Finish the marked student functions and rerun their checks. |
 
-For the complete manifest contract and restore evidence, see [Week 10](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot).
+For the complete manifest contract and restore evidence, see [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot).

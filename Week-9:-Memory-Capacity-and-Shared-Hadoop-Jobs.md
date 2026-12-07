@@ -19,7 +19,7 @@ Code and full numbers: [`week-09/` README](https://github.com/batmandoescalc/big
 | Simulate about 30 students submitting at once | ✅ 30 submitted; controller RAM fell and safety guards stopped the round | [30 at once](#3-30-jobs-at-once-the-head-node-is-the-limit) |
 | Work together to simulate multiple users | ✅ Two accounts, same start time, five rounds | [Rounds](#2-two-students-at-the-same-moment) |
 | Noah's fix for write access on the VMs | ✅ Both students have their own HDFS folder | Week 8's cluster jobs ran from it |
-| Apples-to-apples, estimate vs exact | ✅ All four sketches, plus FM vs exact on the cluster | [Week 8](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic) |
+| Apples-to-apples, estimate vs exact | ✅ All four sketches, plus FM vs exact on the cluster | [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic) |
 | Run on a year of Wikipedia data | Not completed; superseded by the topic/article-text pilot in #30 | |
 
 ## 1. How much data fills a worker

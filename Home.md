@@ -19,12 +19,12 @@ experiments on one Hadoop controller and three workers.
 
 | Question | What we found | Why it matters / limit |
 | --- | --- | --- |
-| Does distributed execution produce the same answers? | Apollo word count and relational totals matched independent local references. | Correctness first; a tiny dataset does not prove a speed advantage. [Weeks 2](Week-2:-Examples-of-MapReduce-Algorithms) / [3](Week-3:-Relational-Operations-in-SQL-and-Hadoop). |
+| Does distributed execution produce the same answers? | Apollo word count and relational totals matched independent local references. | Correctness first; a tiny dataset does not prove a speed advantage. [Weeks 2](https://github.com/batmandoescalc/big_data/wiki/Week-2%3A-Examples-of-MapReduce-Algorithms) / [3](https://github.com/batmandoescalc/big_data/wiki/Week-3%3A-Relational-Operations-in-SQL-and-Hadoop). |
 | When does Hadoop overhead matter less? | For one query, SQLite/Hadoop medians were 0.109/45.846 s at 2 MiB and 56.298/61.219 s at 2 GiB. | The gap narrowed; no crossover was measured. [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation). |
-| Can LSH reduce comparisons? | On Apollo windows, the chosen setting recovered 93% of exact near-duplicate pairs; raw candidate precision was 39.2%. | Verify candidates with exact Jaccard; LSH can miss pairs. [Week 4](Week-4:-Finding-Similar-Items). |
-| What does approximation save? | On one day of pageviews, FM took 143 s versus 231 s and shuffled about 0.95 MB versus 2.71 GB, with 3.26% count error. | Measured workload/configuration; approximation has an accuracy cost. [Week 8](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic). |
-| What limits a burst of submissions? | At 30 submitted jobs, controller available RAM fell to about 351 MB and safety guards stopped the round. | Client processes outside YARN matter; smaller rounds observed at most two running jobs. No VM crash is claimed. [Week 9](Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs). |
-| Can topic datasets survive a VM reset? | Two article datasets were built; volcanoes rebuilt byte-for-byte and yielded the same 365 LSH candidates locally and in Hadoop. | One topic/account completed the cluster path; candidate accuracy and shared access were not established. [Week 10](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot). |
+| Can LSH reduce comparisons? | On Apollo windows, the chosen setting recovered 93% of exact near-duplicate pairs; raw candidate precision was 39.2%. | Verify candidates with exact Jaccard; LSH can miss pairs. [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4%3A-Finding-Similar-Items). |
+| What does approximation save? | On one day of pageviews, FM took 143 s versus 231 s and shuffled about 0.95 MB versus 2.71 GB, with 3.26% count error. | Measured workload/configuration; approximation has an accuracy cost. [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic). |
+| What limits a burst of submissions? | At 30 submitted jobs, controller available RAM fell to about 351 MB and safety guards stopped the round. | Client processes outside YARN matter; smaller rounds observed at most two running jobs. No VM crash is claimed. [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs). |
+| Can topic datasets survive a VM reset? | Two article datasets were built; volcanoes rebuilt byte-for-byte and yielded the same 365 LSH candidates locally and in Hadoop. | One topic/account completed the cluster path; candidate accuracy and shared access were not established. [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot). |
 
 ## Current work and what is unfinished
 
@@ -44,22 +44,22 @@ analytics**. It complements the historical Hadoop work.
   off-VM backup remain to be resolved. No 1 GiB topic dataset was demonstrated.
 - “Wikipedia is only 20–30 GB” is an incorrect generalization. Current text,
   compressed dumps and full revision history are different products; see the
-  [scope correction](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope).
+  [scope correction](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope).
 
 ## Explore the study
 
 | Week | What the page explains |
 | --- | --- |
-| [1: Foundations](Week-1:-Distributed-File-Systems-and-MapReduce-Foundations) | Replication, tasks, shuffle, failure recovery and the original SSH setup. |
-| [2: Word count](Week-2:-Examples-of-MapReduce-Algorithms) | Token rules, Python mapper/reducer and 355,040 occurrences / 8,184 distinct words. |
-| [3: Relational operations](Week-3:-Relational-Operations-in-SQL-and-Hadoop) | Join/group/aggregate, 8,420 matched utterances and why reducer value order mattered. |
-| [4: Similarity search](Week-4:-Finding-Similar-Items) | Shingles, MinHash, LSH, exact reference, accuracy tradeoffs and the Hadoop comparison. |
+| [1: Foundations](https://github.com/batmandoescalc/big_data/wiki/Week-1%3A-Distributed-File-Systems-and-MapReduce-Foundations) | Replication, tasks, shuffle, failure recovery and the original SSH setup. |
+| [2: Word count](https://github.com/batmandoescalc/big_data/wiki/Week-2%3A-Examples-of-MapReduce-Algorithms) | Token rules, Python mapper/reducer and 355,040 occurrences / 8,184 distinct words. |
+| [3: Relational operations](https://github.com/batmandoescalc/big_data/wiki/Week-3%3A-Relational-Operations-in-SQL-and-Hadoop) | Join/group/aggregate, 8,420 matched utterances and why reducer value order mattered. |
+| [4: Similarity search](https://github.com/batmandoescalc/big_data/wiki/Week-4%3A-Finding-Similar-Items) | Shingles, MinHash, LSH, exact reference, accuracy tradeoffs and the Hadoop comparison. |
 | [5: Scaling](Week-5-Scaling-Join-Design-and-Runtime-Investigation) | Map-side join redesign, controlled input sizes and repeated runtime measurements. |
 | [6: Repository checkpoint](Midsemester-Checkpoint-Repository-Guide) | Organization, reproducibility and reviewed Git workflow at the midsemester checkpoint. |
-| [7: Streaming summaries](Week-7:-Mining-Data-Streams) | Bloom, FM, AMS, corrected DGIM and the live FM merge check. |
-| [8: Real pageview traffic](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic) | Four sketch/exact comparisons, runtime/memory, shuffle reduction and DGIM correction. |
-| [9: Memory and shared jobs](Week-9:-Memory-Capacity-and-Shared-Hadoop-Jobs) | Capped exact-set growth, queueing and controller pressure during shared submissions. |
-| [10: Topic dataset pilot](Week-10:-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot) | Article acquisition, manifests, reset recovery and measured pilot limitations. |
+| [7: Streaming summaries](https://github.com/batmandoescalc/big_data/wiki/Week-7%3A-Mining-Data-Streams) | Bloom, FM, AMS, corrected DGIM and the live FM merge check. |
+| [8: Real pageview traffic](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic) | Four sketch/exact comparisons, runtime/memory, shuffle reduction and DGIM correction. |
+| [9: Memory and shared jobs](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs) | Capped exact-set growth, queueing and controller pressure during shared submissions. |
+| [10: Topic dataset pilot](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot) | Article acquisition, manifests, reset recovery and measured pilot limitations. |
 | [11: Student access](Student-Notebook-and-Data-Access) | Notebook setup, verified download, local analytics and expected fixture results. |
 
 ## How to read the evidence

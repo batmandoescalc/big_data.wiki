@@ -38,7 +38,7 @@ On a 10,000-event, 1,000-user stream, FM estimated 1,015.6 distinct users
 second moment within 0.22% using a fixed 1,024-byte logical summary.  After the Week 8 boundary-bucket fix, DGIM estimated **38 recent error events**
 where the exact count was **35** (8.57% error). The historical implementation
 reported 46 (31.43% error); that was corrected rather than treated as the current
-answer. The [Week 8 bug analysis](Week-8:-Streaming-Sketches-on-Real-Wikipedia-Traffic#4-a-bug-this-found-in-week-7) explains why.
+answer. The [Week 8 bug analysis](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic#4-a-bug-this-found-in-week-7) explains why.
 
 ## Repeated size check
 
