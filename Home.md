@@ -8,7 +8,7 @@ experiments on one Hadoop controller and three workers.
 
 - **Students:** [download VM data and analyze it in a notebook](Student-Notebook-and-Data-Access).
   The draft includes a network-free example, an unfinished student version and
-  an instructor key. Shared access to the real topic datasets is still pending.
+  an instructor key. Shared chess-opening access passed from Noah's account on December 13.
 - **Reviewers:** read the findings below, then follow a weekly page for the
   method, numbers, interpretation, limitations and evidence.
 - **Code:** [repository on dev](https://github.com/batmandoescalc/big_data/tree/dev),
@@ -20,17 +20,17 @@ experiments on one Hadoop controller and three workers.
 | Question | What we found | Why it matters / limit |
 | --- | --- | --- |
 | Does distributed execution produce the same answers? | Apollo word count and relational totals matched independent local references. | Correctness first; a tiny dataset does not prove a speed advantage. [Weeks 2](https://github.com/batmandoescalc/big_data/wiki/Week-2%3A-Examples-of-MapReduce-Algorithms) / [3](https://github.com/batmandoescalc/big_data/wiki/Week-3%3A-Relational-Operations-in-SQL-and-Hadoop). |
-| When does Hadoop overhead matter less? | For one query, SQLite/Hadoop medians were 0.109/45.846 s at 2 MiB and 56.298/61.219 s at 2 GiB. | The gap narrowed; no crossover was measured. [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation). |
+| When does Hadoop overhead matter less? | For one query, SQLite/Hadoop medians were 0.109/45.846 s at 2 MiB and 56.298/61.219 s at 2 GiB. | Historical timing scopes differ: SQLite includes load, Hadoop excludes HDFS staging. Do not infer an engine crossover; see issue #36. [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation). |
 | Can LSH reduce comparisons? | On Apollo windows, the chosen setting recovered 93% of exact near-duplicate pairs; raw candidate precision was 39.2%. | Verify candidates with exact Jaccard; LSH can miss pairs. [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4%3A-Finding-Similar-Items). |
 | What does approximation save? | On one day of pageviews, FM took 143 s versus 231 s and shuffled about 0.95 MB versus 2.71 GB, with 3.26% count error. | Measured workload/configuration; approximation has an accuracy cost. [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic). |
 | What limits a burst of submissions? | At 30 submitted jobs, controller available RAM fell to about 351 MB and safety guards stopped the round. | Client processes outside YARN matter; smaller rounds observed at most two running jobs. No VM crash is claimed. [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs). |
-| Can topic datasets survive a VM reset? | Two article datasets were built; volcanoes rebuilt byte-for-byte and yielded the same 365 LSH candidates locally and in Hadoop. | One topic/account completed the cluster path; candidate accuracy and shared access were not established. [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot). |
+| Can topic datasets survive a VM reset? | Three article datasets were built; volcanoes rebuilt byte-for-byte and yielded the same 365 LSH candidates locally and in Hadoop. | One topic completed the Hadoop path; volcano candidate precision/recall measured 54%/93%. Shared chess access passed from a second real account. [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot). |
 
 ## Current work and what is unfinished
 
 [Draft notebook PR #35](https://github.com/batmandoescalc/big_data/pull/35) contains the tested student starter, instructor key and access helper.
 
-Updated **December 7, 2026**. [Issue #34](https://github.com/batmandoescalc/big_data/issues/34) tracks the notebook and
+Updated **December 13, 2026**. [Issue #34](https://github.com/batmandoescalc/big_data/issues/34) tracks the notebook and
 Wiki cleanup (Noah), plus GitHub cleanup, dataset access and Wikipedia-size
 clarification (Max). The intended new flow is **VM storage → download → local
 analytics**. It complements the historical Hadoop work.
@@ -40,8 +40,8 @@ analytics**. It complements the historical Hadoop work.
   remain unmerged; #31 is a draft. Draft-branch links are labeled as such.
 - The year-of-pageviews task was not completed; issue #24 records it as
   superseded. It is not a scheduled requirement for this notebook.
-- Topic quality, final format/size decisions, shared read-only access and
-  off-VM backup remain to be resolved. No 1 GiB topic dataset was demonstrated.
+- Shared read-only access and Noah's real-topic notebook check passed.
+  Topic quality, final course size/mode decisions and off-VM artifact backup remain open. No 1 GiB topic dataset was demonstrated.
 - “Wikipedia is only 20–30 GB” is an incorrect generalization. Current text,
   compressed dumps and full revision history are different products; see the
   [scope correction](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope).

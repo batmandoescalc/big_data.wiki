@@ -22,8 +22,8 @@ The Week 10 work is currently under review in pull requests
 [Issue #34](https://github.com/batmandoescalc/big_data/issues/34) adds a student
 notebook: retrieve a selected dataset from the VMs, verify it, then analyze the
 local copy. The Hadoop pilot below remains a completed historical experiment,
-not a requirement to run analytics remotely in the new notebook. The shared
-course download location is still pending. See [student access](Student-Notebook-and-Data-Access).
+not a requirement to run analytics remotely in the new notebook. Shared HDFS access and Noah's
+second-account notebook run are now verified. See [student access](Student-Notebook-and-Data-Access).
 
 ## Wikipedia size: correct the scope
 
@@ -168,6 +168,7 @@ Two topic samples were built:
 | Topic | Articles | `articles.jsonl` size | Result |
 | --- | ---: | ---: | --- |
 | Machine learning | 2,059 | 14.6 MB | Stopped at category-depth limit. |
+| Chess openings | 183 | 1.48 MB | Complete bounded category sample; second-account notebook test passed. |
 | Volcanoes | 3,406 | 18.5 MB | Stopped at category-depth limit. |
 
 Neither reached the proposed 25 MiB target. Category depth, not only the API
@@ -217,10 +218,21 @@ It does **not** demonstrate that:
 
 - a 100 MB or 1 GiB topic dataset was built;
 - all 365 candidates are true near-duplicates;
-- precision and recall have been measured;
+- performance or accuracy generalizes to every topic;
 - every selected article is clearly on topic;
 - two topics have completed the full Hadoop path; or
 - many students can run this assignment simultaneously.
+
+## December 10?13 follow-up
+
+Max published volcanoes, machine learning and chess openings to shared HDFS.
+Noah downloaded chess openings from his ordinary account on December 13 and
+executed the instructor and completed-student notebooks locally. Both verified
+183 records, 1,481,971 bytes and the expected SHA-256. The notebook compares a
+30-record prefix, while Max's volcano accuracy study covers all article pairs.
+The six-field schema is accepted for the pilot; titles are captured at build
+time while revision IDs pin the article text. Volcanoes/machine learning are
+the main pilot topics; final classroom policy remains Matt's decision.
 
 ## Decisions and work still open despite issue #30 being closed
 
@@ -231,13 +243,11 @@ It does **not** demonstrate that:
 3. **Final manifest fields.** Max added useful per-page depth and hash fields
    plus build statistics; the final contract should say whether they are
    required.
-4. **Exact evaluation.** The 365 candidates still need exact Jaccard checks.
-   A bounded reference set is needed to report precision and recall fairly.
+4. **Exact evaluation completed on volcanoes.** Max scored all 5,798,715 pairs: 213 true pairs at Jaccard 0.5, 198 found among 365 candidates (54.2% precision, 93.0% recall). Other topics remain unmeasured.
 5. **Student starter materials.** The hand-checkable fixture, starter
    interfaces, and grading/evaluation package proposed in PR #31 are not yet
    complete.
-6. **Shared storage.** The pilot used one student's HDFS home. A final course
-   version needs an approved shared read-only dataset location.
+6. **Shared storage completed.** Max published `/datasets/wikipedia-topics/<dataset-id>/` with both dataset files. Noah's December 13 read of shared chess openings verified the manifest/hash/bytes/count from a second real account.
 7. **Backup outside reset-prone VMs.** A manifest rebuild can fail if a pinned
    revision is later hidden or deleted, so the generated artifact needs a
    separate backup location.

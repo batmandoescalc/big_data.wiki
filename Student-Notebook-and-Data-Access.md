@@ -51,15 +51,27 @@ The helper caps data at 64 MiB and analysis at 30 records for the all-pairs
 baseline. For four records there are six pairs; for n records there are
 n(n-1)/2. Do not apply this exact baseline indiscriminately to a full dump.
 
-## Shared storage is still pending
+## Shared storage and the second-account check
 
-The December 7 access check confirmed Noah's SSH key works. Both student HDFS
-homes are private, and Noah cannot traverse Max's topic dataset path. Thus the
-December 3 private-account pilot did **not** establish shared student access.
-The fixture download passed through Noah's VM-filesystem and HDFS paths, and the
-completed notebook passed its expected-answer checks. Max will provide an
-approved shared read-only source and we will rerun the same notebook against it.
-No private permissions were broadened for this template.
+Max published three read-only HDFS datasets on December 10. Noah's account
+successfully downloaded shared chess openings and ran both the instructor key
+and completed-student notebook on December 13. No Hadoop job or permission
+change was needed. The file matched 183 records, 1,481,971 bytes and SHA-256
+`9f1e378bd7dbf5be2f7e981567479a672b249e6e13337d9259aa227453d71141`.
+
+Use source kind `hdfs` and path
+`/datasets/wikipedia-topics/enwiki-chess-openings-9f1e378bd7db`.
+Use your own private SSH alias/key; set the instructor-provided expected hash
+in the notebook data cell or `CSE4099_EXPECTED_SHA256`. VM mode requires it,
+and cached copies are checked against it as well.
+
+The notebook verifies all 183 records but compares only the first 30, producing
+435 pairs. The helper and notebook now share that same default limit. The
+prefix analysis is not a random sample or the full volcano accuracy study.
+The earlier December 7 check of private homes remains historical; no private
+home permissions were broadened. Simple-auth HDFS permissions prevent
+accidental edits, not determined identity spoofing. Off-VM artifact backup and
+final classroom mode/size policy still need decisions.
 
 ## Troubleshooting
 

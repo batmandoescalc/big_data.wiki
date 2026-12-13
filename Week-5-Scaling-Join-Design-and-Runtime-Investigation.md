@@ -28,6 +28,16 @@ Apollo validation reproduced the four existing category totals exactly. The opti
 
 Crew members spoke slightly more often, but mission control supplied more words overall. A cautious transcript-level interpretation is that crew replies were generally shorter while mission-control turns more often carried instructions or explanations. This is descriptive, not a psychological conclusion.
 
+## Timing-scope correction (December 13)
+
+The historical table below compares different scopes: SQLite includes loading
+its input, while Hadoop excludes HDFS staging. The reported elapsed values are
+preserved observations; the 1.09 ratio is not a query-only engine comparison.
+Noah recovered all 24 timing records and reproduced the eight summary medians.
+A fair end-to-end/query-only split is proposed in
+[issue #36](https://github.com/batmandoescalc/big_data/issues/36); it has not
+been rerun or retroactively claimed. Keep this limitation with the table.
+
 ## Wikipedia scaling experiment
 
 The source was the completed September 2026 English Wikipedia `pages-articles-multistream` dump: 71 checksum-verified files totaling **24.96 GiB compressed**. The parser streamed bzip2/XML and created complete-record, nested samples without duplicating data.
