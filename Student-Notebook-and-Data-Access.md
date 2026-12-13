@@ -34,6 +34,19 @@ and three score 0.0. Three meet a 0.5 threshold. This teaches a hand-checkable
 baseline before adding approximate MinHash/LSH. It is not Wikipedia accuracy
 evidence and does not reuse the Week 10 total of 365 LSH candidates as an answer.
 
+## Save access settings once
+
+Copy the [example settings file](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/docs/notebook-access.example.json)
+to `.local/notebook-access.json` in your cloned repository and fill in your
+own private SSH alias/key path. Keep the provided trusted dataset hash. The
+private file is ignored by Git; never put passwords in it.
+
+Then restart the notebook kernel and click Run All. With saved settings the
+data cell selects the VM dataset automatically; without them it uses the
+synthetic fixture. Explicit environment variables override saved settings.
+A valid local cache is reused, so rerunning the analysis need not download
+again. Noah's local copy has been configured and tested this way.
+
 ## What VM access requires
 
 The instructor supplies the approved network instructions, account/SSH alias,
