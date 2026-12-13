@@ -23,7 +23,7 @@ Code and full numbers: [`week-08/` README](https://github.com/batmandoescalc/big
 
 ## Dataset
 
-Wikimedia's hourly pageview counts (CC0), all 24 hours of **2026-10-27**: 1.19 GB gzipped, **135 million** lines, **49.5 million** different pages. Each line is one page's views in one hour, for example `en.m Golden_Horn 9 0`. One command downloads it again and checks every file's SHA-256.
+Wikimedia's hourly pageview counts (CC0), all 24 hours of **2026-10-27**: 1.19 GB gzipped, **135 million** lines, **49.5 million** different pages. Each line is one page's views in one hour, for example `en.m Golden_Horn 9 0`. The downloader fetches the currently published files; it does not verify a frozen historical per-file SHA-256 manifest. Wikimedia republished some hours after the original experiment, so a fresh download is not guaranteed to reproduce this snapshot. Manifest freezing/verification is tracked in issue #36.
 
 ## 1. Every sketch against the exact answer
 

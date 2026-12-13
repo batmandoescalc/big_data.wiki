@@ -42,7 +42,7 @@ been rerun or retroactively claimed. Keep this limitation with the table.
 
 The source was the completed September 2026 English Wikipedia `pages-articles-multistream` dump: 71 checksum-verified files totaling **24.96 GiB compressed**. The parser streamed bzip2/XML and created complete-record, nested samples without duplicating data.
 
-SQLite and Hadoop ran the same operation: join pages to namespaces, group by namespace, and calculate page count, total words, and total UTF-8 text bytes. Each engine ran three times at every size. All 24 normalized comparisons matched exactly.
+SQLite and Hadoop ran the same operation: join pages to namespaces, group by namespace, and calculate page count, total words, and total UTF-8 text bytes. Each engine ran three times at every size. The 24 engine runs form 12 paired comparisons (four sizes, three repetitions); those normalized outputs matched.
 
 | Target | Page records | SQLite median | Hadoop median | Hadoop / SQLite |
 | --- | ---: | ---: | ---: | ---: |

@@ -223,7 +223,7 @@ It does **not** demonstrate that:
 - two topics have completed the full Hadoop path; or
 - many students can run this assignment simultaneously.
 
-## December 10?13 follow-up
+## December 10-13 follow-up
 
 Max published volcanoes, machine learning and chess openings to shared HDFS.
 Noah downloaded chess openings from his ordinary account on December 13 and

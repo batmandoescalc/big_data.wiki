@@ -18,7 +18,7 @@ kind so the notebook reads the intended location.
 - [Instructor answer key](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/notebooks/instructor-key.ipynb)
 - [Work and integration checklist](https://github.com/batmandoescalc/big_data/issues/34)
 
-These links are to [draft PR #35](https://github.com/batmandoescalc/big_data/pull/35), not a merged release. The key is
+These links are to [review PR #35](https://github.com/batmandoescalc/big_data/pull/35), not a merged release. The key is
 for instructors: omit it from the student distribution until solutions are
 released. A public repository cannot hide an answer key from students.
 

@@ -28,7 +28,7 @@ experiments on one Hadoop controller and three workers.
 
 ## Current work and what is unfinished
 
-[Draft notebook PR #35](https://github.com/batmandoescalc/big_data/pull/35) contains the tested student starter, instructor key and access helper.
+[Notebook PR #35, ready for review](https://github.com/batmandoescalc/big_data/pull/35) contains the tested student starter, instructor key and access helper.
 
 Updated **December 13, 2026**. [Issue #34](https://github.com/batmandoescalc/big_data/issues/34) tracks the notebook and
 Wiki cleanup (Noah), plus GitHub cleanup, dataset access and Wikipedia-size
@@ -37,7 +37,7 @@ analytics**. It complements the historical Hadoop work.
 
 - Week 8 and Week 9 PRs #23/#25 are merged into `dev`.
 - Week 10 PRs [#31](https://github.com/batmandoescalc/big_data/pull/31), [#32](https://github.com/batmandoescalc/big_data/pull/32) and [#33](https://github.com/batmandoescalc/big_data/pull/33)
-  remain unmerged; #31 is a draft. Draft-branch links are labeled as such.
+  remain unmerged. #31 and #35 are now ready for review; branch links still refer to unmerged work.
 - The year-of-pageviews task was not completed; issue #24 records it as
   superseded. It is not a scheduled requirement for this notebook.
 - Shared read-only access and Noah's real-topic notebook check passed.
