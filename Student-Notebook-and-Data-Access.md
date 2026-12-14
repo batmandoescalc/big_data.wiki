@@ -1,6 +1,10 @@
 # Student notebook: VM storage, local analysis
 
-## The intended workflow
+## Choose a topic for a live demo
+
+Open the [student-selected topic notebook](https://github.com/batmandoescalc/big_data/blob/b35ff393d250fa6e1106c280017809f2963d770d/week-11/notebooks/choose-a-wikipedia-topic.ipynb), enter an English Wikipedia category, and run all cells. Max's builder collects articles directly from Wikipedia. The notebook compares vocabulary, shows revision links, and saves the data as a ZIP. Students need internet access for this option. The December 14 local runs collected five dog-breed articles in 6.6 seconds and 34 sorting-algorithm articles in 6.9 seconds. See [the setup and measured results](https://github.com/batmandoescalc/big_data/blob/b35ff393d250fa6e1106c280017809f2963d770d/week-11/README.md#pick-your-own-wikipedia-topic-meeting-demo).
+
+## Use a shared dataset for the assignment
 
 1. An instructor prepares a versioned topic dataset on the university VMs.
 2. The student connects using their own authorized account and downloads it.
