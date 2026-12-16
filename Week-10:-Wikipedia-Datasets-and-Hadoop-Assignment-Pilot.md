@@ -186,14 +186,20 @@ including articles that are only loosely connected to the original topic.
 
 ### Proving reset recovery
 
-The manifests are small enough for Git; the generated article files are not
-committed. A restore script reads each manifest, downloads the pinned
-revisions, rebuilds `articles.jsonl`, and checks its SHA-256. It skips a
-correct existing dataset and refuses to overwrite a changed one.
+Git holds the manifests. The [recovery command](https://github.com/batmandoescalc/big_data/blob/main/week-10/README.md#optional-instructor-runs)
+downloads the pinned revisions, rebuilds each article file locally and checks
+its SHA-256. It skips verified copies and leaves changed files untouched.
 
 The volcano and machine-learning files were deleted and rebuilt successfully on a laptop.
 Volcanoes was also rebuilt on the Hadoop controller in about seven minutes and
 matched the original file byte-for-byte.
+
+On December 16, 2026, a fresh download reproduced all 5,648 articles across
+the three collections. In a separate offline test, we hid one chess revision
+in a saved Wikipedia response. The command listed chess under `NOT RESTORED`
+and recovered machine learning and volcanoes. With the missing text available
+again, a retry rebuilt only chess. A permanent loss still requires a backup
+of both `articles.jsonl` and `manifest.json`.
 
 ### Running the real cluster pilot
 
