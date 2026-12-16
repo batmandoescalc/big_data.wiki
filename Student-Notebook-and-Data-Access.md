@@ -11,8 +11,9 @@ articles before you need an account.
 
 Open the [starter notebook](https://github.com/batmandoescalc/big_data/blob/main/week-11/notebooks/student.ipynb)
 inside a copy of the repository. Run all cells. Section 2 should show
-`synthetic-dogs-v1` and four articles. **INCOMPLETE** means the three
-functions in section 3 are waiting for your code.
+`synthetic-dogs-v1` and four articles. If you see **INCOMPLETE**, section 4
+names the function to finish or fix in section 3. For a wrong answer, it
+shows the call, the expected result and your result.
 
 1. **Tokenize** the sentence by splitting it into lowercase words.
 2. Make **shingles**, groups of neighboring words. With two words per group,
