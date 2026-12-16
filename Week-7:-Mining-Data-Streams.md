@@ -40,13 +40,19 @@ where the exact count was **35** (8.57% error). The historical implementation
 reported 46 (31.43% error); that was corrected rather than treated as the current
 answer. The [Week 8 bug analysis](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic#4-a-bug-this-found-in-week-7) explains why.
 
+The Bloom filter matched 0 of 1,000 names that were never inserted. That is a
+measured false-positive rate for this run, and a fuller filter would make some
+mistakes. "No false negatives" is a separate fact about the design. Inserting a
+user turns on bits that are never turned off, so a later lookup always finds
+that user.
+
 ## Repeated size check
 
 Three deterministic seeds were run at 10,000, 25,000, and 50,000 events.
 With a deliberately small 32-register FM sketch and 32 AMS estimators, the
-exact distinct-user set grew from about 84 KiB to 780 KiB while FM remained at
-32 bytes and AMS at 512 bytes. Median FM error ranged from 2.45% to 11.47%; it
-is the visible trade-off for retaining a tiny, fixed summary. The accompanying
+exact distinct-user set grew from 83,984 to 779,504 bytes (about 82 to 761 KiB)
+while FM remained at 32 bytes and AMS at 512 bytes. Median FM error ranged
+from 2.45% to 11.47%; it is the visible trade-off for retaining a tiny, fixed summary. The accompanying
 chart is in `week-07/docs/memory-growth.svg`.
 
 ## Hadoop finding

@@ -42,7 +42,19 @@ small job's own execution remained short.
 
 ![Head node memory during 15 jobs each](Week-9-head-node-memory.svg)
 
-The workers were fine. The bottleneck is the head node: every submitted job runs a client program there (about 209 MB), and YARN does not count it. At 30 jobs the head node went from 3.4 GB to 0.35 GB free in 45 seconds, and both students' safety guards fired. **The safety stop is evidence of controller pressure, not an observed VM
+The workers were fine. The bottleneck is the head node: every submitted job runs a client program there (about 209 MB), and YARN does not count it. Thirty clients would need about 6,270 MB, more than the roughly 5,655 MB the idle head node had available. Both students' safety guards fired.
+
+The [memory log](https://github.com/batmandoescalc/big_data/blob/dev/week-09/results/controller-memory-fifteen-each.txt) shows how fast it fell. The agreed start was 15:51:00.
+
+| Time | Available memory | Since the 15:51:01 sample |
+| --- | ---: | ---: |
+| 15:51:01 | 5,534 MB | 0 s |
+| 15:51:18 | 3,454 MB | 17 s |
+| 15:52:04 | 351 MB | 63 s |
+
+The drop from 3,454 to 351 MB took 46 seconds, which the graph rounds to about 45. The full drop from 5,534 MB took 63 seconds.
+
+**The safety stop is evidence of controller pressure, not an observed VM
 crash or 30 simultaneously executing tasks.** Of the 30 submitted applications,
 16 ultimately succeeded and 14 were cancelled. Two user accounts submitting 15
 jobs each simulate a burst; they are not 30 distinct authenticated students.
