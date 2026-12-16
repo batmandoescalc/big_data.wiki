@@ -13,24 +13,22 @@ experiments on one Hadoop controller and three workers.
 
 ## Main findings
 
-| Question | What we found | Why it matters / limit |
+| Question | What happened | How to read the result |
 | --- | --- | --- |
-| Does distributed execution produce the same answers? | Apollo word count and relational totals matched independent local references. | Correctness first; a tiny dataset does not prove a speed advantage. [Weeks 2](https://github.com/batmandoescalc/big_data/wiki/Week-2%3A-Examples-of-MapReduce-Algorithms) / [3](https://github.com/batmandoescalc/big_data/wiki/Week-3%3A-Relational-Operations-in-SQL-and-Hadoop). |
-| When does Hadoop overhead matter less? | For one query, SQLite/Hadoop medians were 0.109/45.846 s at 2 MiB and 56.298/61.219 s at 2 GiB. | Historical timing scopes differ: SQLite includes load, Hadoop excludes HDFS staging. These times cannot establish a crossover. [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation). |
-| Can LSH reduce comparisons? | On Apollo windows, the chosen setting recovered 93% of exact near-duplicate pairs; raw candidate precision was 39.2%. | Verify candidates with exact Jaccard; LSH can miss pairs. [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4%3A-Finding-Similar-Items). |
-| What does approximation save? | On one day of pageviews, FM took 143 s versus 231 s and shuffled about 0.95 MB versus 2.71 GB, with 3.26% count error. | Measured workload/configuration; approximation has an accuracy cost. [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic). |
-| What limits a burst of submissions? | At 30 submitted jobs, controller available RAM fell to about 351 MB and safety guards stopped the round. | Client processes outside YARN matter; smaller rounds observed at most two running jobs. No VM crash is claimed. [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs). |
-| Can topic datasets survive a VM reset? | Three article datasets were built; volcanoes rebuilt byte-for-byte and yielded the same 365 LSH candidates locally and in Hadoop. | One topic completed the Hadoop path; volcano candidate precision/recall measured 54%/93%. Shared chess access passed from a second real account. [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot). |
+| Did the machines agree? | Hadoop and our local checks counted the same 355,040 words and produced the same 8,420 joined rows. | These checks establish correctness on the Apollo transcripts. [Weeks 2](https://github.com/batmandoescalc/big_data/wiki/Week-2%3A-Examples-of-MapReduce-Algorithms) · [3](https://github.com/batmandoescalc/big_data/wiki/Week-3%3A-Relational-Operations-in-SQL-and-Hadoop) |
+| When does Hadoop catch up? | At 2 MiB, median times were 0.109 s for SQLite and 45.846 s for Hadoop. At 2 GiB they were 56.298 s and 61.219 s. | SQLite timed loading. Hadoop started with its input already in place. We cannot tell where one would overtake the other. [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation) |
+| Can we skip comparisons? | Locality-sensitive hashing (LSH) suggested 3,346 Apollo pairs across files. Exact comparison confirmed 1,311 of them (39.2%). | The shortcut found 93% of true pairs. It missed 99. [Week 4](https://github.com/batmandoescalc/big_data/wiki/Week-4%3A-Finding-Similar-Items) |
+| What does an estimate save? | For one day of pageviews, Flajolet–Martin sent 0.95 MB between machines in 143 s. Exact counting sent 2.71 GB in 231 s. | The smaller transfer came with an estimate 3.26% above the exact count. [Week 8](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic) |
+| Can two users submit 30 jobs? | Available controller memory fell to 351 MB. The safety checks stopped the run. Sixteen jobs finished and fourteen were cancelled. | Each submission uses controller memory even when the job is waiting. Smaller rounds saw at most two jobs running at once. [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs) |
+| Can another person repeat the article search? | We saved three collections. The volcano articles rebuilt byte for byte. Both runs suggested the same 365 pairs. A second account verified chess openings. | Only volcanoes completed the Hadoop pilot. At a similarity threshold of 0.5, 54% of suggested pairs qualified and the search found 93% of all qualifying pairs. [Week 10](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot) |
 
 ## Limits of the study
 
-- The year-of-pageviews task was not completed; issue #24 records it as
-  superseded.
+- We tested one day of pageviews. [Issue #24](https://github.com/batmandoescalc/big_data/issues/24) records why the year-long task was superseded.
 - Shared read-only access and Noah's real-topic notebook check passed.
   Check topic relevance, class size and off-VM backups before each course. No 1 GiB topic dataset was demonstrated.
-- “Wikipedia is only 20–30 GB” is an incorrect generalization. Current text,
-  compressed dumps and full revision history are different products; see the
-  [scope correction](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope).
+- “Wikipedia is only 20–30 GB” is an incorrect generalization. The
+  [scope correction](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope) distinguishes current text, compressed dumps and full revision history.
 
 ## Explore the study
 
@@ -50,20 +48,24 @@ experiments on one Hadoop controller and three workers.
 
 ## How to read the evidence
 
-Each experiment separates input preparation, correctness and measured runtime.
-An estimate is labeled as an estimate; an untested follow-up is not a result.
-Local/Hadoop equality establishes implementation agreement, not automatically
-the accuracy of an approximate algorithm. Logical sketch bytes, process RSS,
-compressed file size and uncompressed content bytes are different quantities.
+Ask what went in, what was timed and how the answer was checked. For example,
+the laptop and Hadoop suggested the same 365 volcano pairs. That agreement
+tells us the two programs did the same work. Checking every pair tells us how
+many they missed.
+
+A small summary, the memory used by the whole program, a compressed download
+and the text it expands into all have different sizes. Check which one a chart
+measures before comparing two numbers.
 
 ## Environment and access
 
-The controller coordinates HDFS/YARN; three workers store blocks and execute
-tasks. Historical VMs had four vCPUs and 8 GB RAM each. Their current health and
-free capacity must be checked when needed; old metrics are not a live status.
-Read-only HDFS access and SSH login are separate permissions. Existing machines
-are already provisioned: do not run the fresh-node installer on them.
+The controller coordinates storage (HDFS) and job scheduling (YARN). Three
+workers store blocks and run tasks. Each virtual machine had four virtual
+CPUs and 8 GB of memory during the study. Check current health and capacity
+before a run. The machines are already configured. Never run the fresh-node
+installer on them.
 
-Public pages contain examples, not private endpoints, NetIDs, keys, credentials
-or authentication logs. Keep downloaded data and executed private notebooks
-out of Git. Course access details belong in trusted private instructions.
+SSH lets you log in. HDFS permissions determine which files you can read.
+Share access details privately through the course channel. Keep hostnames,
+NetIDs, keys, authentication logs, downloaded data and executed private
+notebooks out of Git.
