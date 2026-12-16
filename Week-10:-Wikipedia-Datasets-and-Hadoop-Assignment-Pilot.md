@@ -257,6 +257,16 @@ covered every pair, skipping only those whose sizes ruled out a match. The
 [threshold table](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/cluster-pilot.md#how-accurate-are-the-365-pairs)
 shows how both numbers change when a match is defined more or less strictly.
 
+**What did the search recognize?** In 172 of the 198 confirmed pairs, both
+titles start with “List of”. In 163 pairs, both lists had 20 words or fewer
+after cleaning. A handful of pages can produce many pairs.
+
+For example, the lists for Cambodia and South Africa both introduce a list
+of active, dormant and extinct volcanoes. The cleaner removes the tables.
+The remaining texts share 9 of 13 distinct three-word groups. A score of
+0.69 reflects that similar introduction. It tells us little about the
+volcanoes in the two countries. [See the counts and method](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/cluster-pilot.md#what-did-the-search-match).
+
 The shared files supported the chess exercise from a second account.
 Before assigning a class, choose a size and topic based on a trial build.
 Maintain a separate backup of the generated files because a pinned
