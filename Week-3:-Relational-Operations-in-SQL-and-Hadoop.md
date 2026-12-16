@@ -74,7 +74,7 @@ However, buffering is not ideal for a scalable join: a popular key could force o
 
 ## Runtime interpretation
 
-SQLite completed the full Apollo command in approximately 0.20 seconds, while the original two-job Hadoop pipeline took approximately 95.34 seconds. This does not mean Hadoop is incorrect or universally slower. The Apollo input was only about 2.2 MB, so it was too small to offset Hadoop's fixed costs: two YARN submissions, container/JVM/Python startup, shuffle and sort phases, an intermediate HDFS write/read, and reducers.
+SQLite completed the full Apollo command in approximately 0.20 seconds, while the original two-job Hadoop pipeline took approximately 95.34 seconds. This does not mean Hadoop is incorrect or universally slower. The 0.84 MB air-to-ground transcript became about 1 MB of relational input, too little to offset Hadoop's fixed costs: two YARN submissions, container/JVM/Python startup, shuffle and sort phases, an intermediate HDFS write/read, and reducers.
 
 The Week 5 one-job map-side version removed a YARN submission and the intermediate HDFS output. It matched SQLite exactly and took approximately 46.59 seconds. This supports the conclusion that much of the original time was fixed distributed-system overhead rather than computation on the transcript itself.
 
@@ -108,4 +108,4 @@ TensorFlow is designed for tensor and machine-learning workflows, not this relat
 - Limit performance claims to what was actually measured.
 - Review, test, and understand AI-assisted code before presenting it.
 
-The repository contains the [complete Week 3 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/noah/week-03-relational-operations/week-03).
+The repository contains the [complete Week 3 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/dev/week-03).

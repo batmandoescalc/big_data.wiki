@@ -232,4 +232,4 @@ overhead, as in Week 3. They do not show how either approach scales.
 - AI-assisted code was tested (22 Week 4 tests, under Python 3.14 and the
   cluster's 3.9) and must be understood before it is presented as course work.
 
-The repository contains the [complete Week 4 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/max/week-04-minhash-lsh/week-04) in [pull request #5](https://github.com/batmandoescalc/big_data/pull/5).
+The repository contains the [complete Week 4 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/dev/week-04) in [pull request #5](https://github.com/batmandoescalc/big_data/pull/5).

@@ -1,30 +1,12 @@
-# Student notebook: VM storage, local analysis
-
-## Choose a topic for a live demo
-
-Open the [student-selected topic notebook](https://github.com/batmandoescalc/big_data/blob/b35ff393d250fa6e1106c280017809f2963d770d/week-11/notebooks/choose-a-wikipedia-topic.ipynb), enter an English Wikipedia category, and run all cells. Max's builder collects articles directly from Wikipedia. The notebook compares vocabulary, shows revision links, and saves the data as a ZIP. Students need internet access for this option. The December 14 local runs collected five dog-breed articles in 6.6 seconds and 34 sorting-algorithm articles in 6.9 seconds. See [the setup and measured results](https://github.com/batmandoescalc/big_data/blob/b35ff393d250fa6e1106c280017809f2963d770d/week-11/README.md#pick-your-own-wikipedia-topic-meeting-demo).
-
-## Use a shared dataset for the assignment
-
-1. An instructor prepares a versioned topic dataset on the university VMs.
-2. The student connects using their own authorized account and downloads it.
-3. The notebook verifies the manifest, byte size, SHA-256, article count and IDs.
-4. Analytics run on the student's computer using that verified local copy.
-
-The VM is the source of the files; downloading them is not running a Hadoop
-job. HDFS and a VM's Linux filesystem are different: use the configured source
-kind so the notebook reads the intended location.
+# Student notebook and data access
 
 ## Start here
 
-- [Setup and access instructions](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/README.md)
-- [Student starter notebook](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/notebooks/student.ipynb)
-- [Instructor answer key](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/notebooks/instructor-key.ipynb)
-- [Work and integration checklist](https://github.com/batmandoescalc/big_data/issues/34)
+- [Setup and access instructions](https://github.com/batmandoescalc/big_data/blob/dev/week-11/README.md)
+- [Student starter notebook](https://github.com/batmandoescalc/big_data/blob/dev/week-11/notebooks/student.ipynb)
+- [Worked example](https://github.com/batmandoescalc/big_data/blob/dev/week-11/notebooks/instructor-key.ipynb)
 
-These links are to [review PR #35](https://github.com/batmandoescalc/big_data/pull/35), not a merged release. The key is
-for instructors: omit it from the student distribution until solutions are
-released. A public repository cannot hide an answer key from students.
+The key and its generator are public worked examples. For graded work, use new questions with separately held solutions.
 
 ## What works without a VM
 
@@ -38,9 +20,24 @@ and three score 0.0. Three meet a 0.5 threshold. This teaches a hand-checkable
 baseline before adding approximate MinHash/LSH. It is not Wikipedia accuracy
 evidence and does not reuse the Week 10 total of 365 LSH candidates as an answer.
 
+## Choose a topic for a live demo
+
+Open the [student-selected topic notebook](https://github.com/batmandoescalc/big_data/blob/dev/week-11/notebooks/choose-a-wikipedia-topic.ipynb), enter an English Wikipedia category, and run all cells. Max's builder collects articles directly from Wikipedia. The notebook compares vocabulary, shows revision links, and saves the data as a ZIP. Students need internet access for this option. The December 14 local runs collected five dog-breed articles in 6.6 seconds and 34 sorting-algorithm articles in 6.9 seconds. See [the setup and measured results](https://github.com/batmandoescalc/big_data/blob/dev/week-11/README.md).
+
+## Use a shared dataset for the assignment
+
+1. An instructor prepares a versioned topic dataset on the university VMs.
+2. The student connects using their own authorized account and downloads it.
+3. The notebook verifies the manifest, byte size, SHA-256, article count and IDs.
+4. Analytics run on the student's computer using that verified local copy.
+
+The VM is the source of the files; downloading them is not running a Hadoop
+job. HDFS and a VM's Linux filesystem are different: use the configured source
+kind so the notebook reads the intended location.
+
 ## Save access settings once
 
-Copy the [example settings file](https://github.com/batmandoescalc/big_data/blob/noah/week-11-student-notebook/week-11/docs/notebook-access.example.json)
+Copy the [example settings file](https://github.com/batmandoescalc/big_data/blob/dev/week-11/docs/notebook-access.example.json)
 to `.local/notebook-access.json` in your cloned repository and fill in your
 own private SSH alias/key path. Keep the provided trusted dataset hash. The
 private file is ignored by Git; never put passwords in it.
@@ -49,7 +46,7 @@ Then restart the notebook kernel and click Run All. With saved settings the
 data cell selects the VM dataset automatically; without them it uses the
 synthetic fixture. Explicit environment variables override saved settings.
 A valid local cache is reused, so rerunning the analysis need not download
-again. Noah's local copy has been configured and tested this way.
+again.
 
 ## What VM access requires
 

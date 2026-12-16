@@ -102,5 +102,7 @@ exactly: both estimated 1,015.6266 distinct users versus 1,000 exact. The job
 succeeded in 27 seconds, and its output had no missing replicas or corrupt
 blocks.
 
-The restored live-run account is in [PR #31](https://github.com/batmandoescalc/big_data/pull/31), still under review. See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/noah/week-10-wikipedia-assignment/week-07/README.md) for commands, test
+Agreement between the registers proves the merge worked. Across 20 additional trials with 1,000 distinct IDs per trial,
+mean signed error was −5.33%. A negative value means the estimate tended
+to fall below the true count. The original 1.56% error describes one seed. See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/dev/week-07/README.md) for commands, test
 coverage, limitations, and reproduction details.

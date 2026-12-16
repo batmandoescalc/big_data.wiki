@@ -11,19 +11,9 @@ The short answer is **yes at a small pilot size**. Noah designed the assignment
 and the reproducibility rules. Max built the dataset tools and ran one complete
 dataset through the real Hadoop cluster.
 
-The Week 10 work is currently under review in pull requests
-[#31](https://github.com/batmandoescalc/big_data/pull/31),
-[#32](https://github.com/batmandoescalc/big_data/pull/32), and
-[#33](https://github.com/batmandoescalc/big_data/pull/33). The measured findings are recorded in the now-closed
-[#30](https://github.com/batmandoescalc/big_data/issues/30).
-
-## Current follow-up
-
-[Issue #34](https://github.com/batmandoescalc/big_data/issues/34) adds a student
-notebook: retrieve a selected dataset from the VMs, verify it, then analyze the
-local copy. The Hadoop pilot below remains a completed historical experiment,
-not a requirement to run analytics remotely in the new notebook. Shared HDFS access and Noah's
-second-account notebook run are now verified. See [student access](Student-Notebook-and-Data-Access).
+The [student exercise](Student-Notebook-and-Data-Access) uses local
+analysis. The cluster experiment below tested data recovery and distributed
+candidate generation. Students can do the exercise without running that job.
 
 ## Wikipedia size: correct the scope
 
@@ -171,7 +161,7 @@ Two topic samples were built:
 | Chess openings | 183 | 1.48 MB | Complete bounded category sample; second-account notebook test passed. |
 | Volcanoes | 3,406 | 18.5 MB | Stopped at category-depth limit. |
 
-Neither reached the proposed 25 MiB target. Category depth, not only the API
+None reached the proposed 25 MiB target. Category depth, not only the API
 rate, controls practical size. Going deeper also increases the chance of
 including articles that are only loosely connected to the original topic.
 
@@ -234,25 +224,16 @@ The six-field schema is accepted for the pilot; titles are captured at build
 time while revision IDs pin the article text. Volcanoes/machine learning are
 the main pilot topics; final classroom policy remains Matt's decision.
 
-## Decisions and work still open despite issue #30 being closed
+## What the pilot establishes
 
-1. **Final size rule.** The original 100-500 article and 25-100 MiB targets do
-   not fit the measurements. A small teaching fixture and a larger Hadoop
-   demonstration dataset may need different limits.
-2. **Final topics.** Volcanoes and machine learning are the current proposal.
-3. **Final manifest fields.** Max added useful per-page depth and hash fields
-   plus build statistics; the final contract should say whether they are
-   required.
-4. **Exact evaluation completed on volcanoes.** Max scored all 5,798,715 pairs: 213 true pairs at Jaccard 0.5, 198 found among 365 candidates (54.2% precision, 93.0% recall). Other topics remain unmeasured.
-5. **Student starter materials.** The hand-checkable fixture, starter
-   interfaces, and grading/evaluation package proposed in PR #31 are not yet
-   complete.
-6. **Shared storage completed.** Max published `/datasets/wikipedia-topics/<dataset-id>/` with both dataset files. Noah's December 13 read of shared chess openings verified the manifest/hash/bytes/count from a second real account.
-7. **Backup outside reset-prone VMs.** A manifest rebuild can fail if a pinned
-   revision is later hidden or deleted, so the generated artifact needs a
-   separate backup location.
-8. **Review and merge.** PR #32 should be reviewed first, followed by the
-   reconciled assignment design in #31 and the dependent pilot in #33.
+At Jaccard 0.5, 213 of 5,798,715 volcano article pairs met the threshold.
+The search found 198 of them among 365 candidates, giving 54.2% precision
+and 93.0% recall. Other topics need separate measurements.
+
+The shared files supported the chess exercise from a second account.
+Before assigning a class, choose a size and topic based on a trial build.
+Maintain a separate backup of the generated files because a pinned
+revision can become unavailable after a VM reset.
 
 ## Where to read more
 

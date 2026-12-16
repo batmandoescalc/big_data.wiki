@@ -11,19 +11,13 @@ Week 7 built four streaming sketches (Bloom, Flajolet-Martin, AMS, DGIM) and tes
 
 Code and full numbers: [`week-08/` README](https://github.com/batmandoescalc/big_data/blob/dev/week-08/README.md), pull request [#23](https://github.com/batmandoescalc/big_data/pull/23), issue [#22](https://github.com/batmandoescalc/big_data/issues/22).
 
-## What was asked, and where it is
-
-| Goal ([#22](https://github.com/batmandoescalc/big_data/issues/22)) | Status | Where |
-| --- | --- | --- |
-| Find a dataset to test the streaming algorithms | ✅ One day of Wikipedia pageviews, 1.19 GB | [Dataset](#dataset) |
-| Run them, check the outputs, say what they tell us | ✅ All four compared with exact references; report the observed error | [Results](#1-every-sketch-against-the-exact-answer) |
-| How many GB it takes to crash the VMs (memory) | ✅ Moved to Week 9 (Noah) | [Week 9](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs) |
-| Section 4.6.6: reduce DGIM's error | ✅ Worst error 48% to 10% | [DGIM 4.6.6](#3-dgim-466-worst-error-48-to-10) |
-| Our follow-up plan: exact job, real-cluster runner, full-day timing on one machine, cleanup | ✅ All four done | [Sketch vs exact on the cluster](#2-sketch-vs-exact-on-the-real-cluster) |
-
 ## Dataset
 
-Wikimedia's hourly pageview counts (CC0), all 24 hours of **2026-10-27**: 1.19 GB gzipped, **135 million** lines, **49.5 million** different pages. Each line is one page's views in one hour, for example `en.m Golden_Horn 9 0`. The downloader fetches the currently published files; it does not verify a frozen historical per-file SHA-256 manifest. Wikimedia republished some hours after the original experiment, so a fresh download is not guaranteed to reproduce this snapshot. Manifest freezing/verification is tracked in issue #36.
+Wikimedia's hourly pageview counts (CC0), all 24 hours of **2026-10-27**: 1.19 GB gzipped, **135 million** lines, **49.5 million** different pages. Each line is one page's views in one hour, for example `en.m Golden_Horn 9 0`. We checked all 24 archived files against their original hashes. A fresh
+download on December 16 changed hours 00–11. The hash for hour 12 still
+matched despite a newer modification date. The republished day contains
+132,845,813 lines and 377,827,295 views. Compare hashes before reusing
+the historical answers.
 
 ## 1. Every sketch against the exact answer
 

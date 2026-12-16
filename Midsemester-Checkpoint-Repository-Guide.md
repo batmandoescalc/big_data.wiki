@@ -39,11 +39,11 @@ each task? What did each experiment show?
 | Relational operations | 8,420 joined Apollo utterances and four aggregates; exact SQLite agreement. |
 | Similarity search | 8,842 deduplicated Hadoop candidates identical to local LSH output. |
 | Map-side join | Same Apollo totals with one Hadoop job; observed time fell from about 95 to 47 seconds. |
-| Wikipedia scaling | Exact outputs at every tested size; Hadoop/SQLite median ratio narrowed from 419.7x at 2 MiB to 1.09x at 2 GiB. |
+| Wikipedia scaling | Exact outputs at every tested size; SQLite timing includes loading and Hadoop excludes staging. See [Week 5](Week-5-Scaling-Join-Design-and-Runtime-Investigation). |
 
 ## Validation
 
-All 67 existing Week 2-5 unit tests pass in Linux/WSL. The checkpoint also
+All 67 Week 2-5 unit tests at the checkpoint passed in Linux/WSL. The checkpoint also
 checks Markdown links, shell syntax, whitespace, and tracked content for
 obvious private access material. Native Windows Python is not the supported
 environment for the installer-guard tests because they use Unix account and

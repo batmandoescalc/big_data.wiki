@@ -1,6 +1,6 @@
 # Week 5: Scaling, Join Design, and Runtime Investigation
 
-**Finding:** The measured Hadoop/SQLite ratio narrowed from 419.7x to 1.09x between 2 MiB and 2 GiB, with equal outputs.
+**Finding:** Both pipelines produced identical aggregates at four sizes. SQLite included loading while Hadoop excluded HDFS staging.
 
 **Read with this limit:** No speed crossover or several-hundred-GB benchmark was measured.
 
@@ -38,6 +38,14 @@ A fair end-to-end/query-only split is proposed in
 [issue #36](https://github.com/batmandoescalc/big_data/issues/36); it has not
 been rerun or retroactively claimed. Keep this limitation with the table.
 
+## Local check with known input
+
+A separate December 16 check used 20,000 synthetic rows with quotes and
+Unicode text. SQLite and the local streaming pipeline agreed in three of
+three runs. The median time to create, load and index the SQLite database
+was 0.056 seconds. The median SELECT took 0.0073 seconds. These measurements
+explain why timing boundaries matter. They do not measure Hadoop.
+
 ## Wikipedia scaling experiment
 
 The source was the completed September 2026 English Wikipedia `pages-articles-multistream` dump: 71 checksum-verified files totaling **24.96 GiB compressed**. The parser streamed bzip2/XML and created complete-record, nested samples without duplicating data.
@@ -51,15 +59,18 @@ SQLite and Hadoop ran the same operation: join pages to namespaces, group by nam
 | 1 GiB | 27,016 | 24.368 s | 47.122 s | 1.93x |
 | 2 GiB | 73,557 | 56.298 s | 61.219 s | 1.09x |
 
-For this workload and four-VM cluster, Hadoop has a visible fixed startup cost: YARN scheduling, process/JVM startup, HDFS I/O, and shuffle/sort. As data grew, that fixed cost mattered less. No crossover was observed by 2 GiB, but the gap narrowed from about 420x to about 9%.
+The Hadoop command includes scheduling, process startup, HDFS reads and
+shuffle. SQLite loads the input before executing SQL. To compare engines
+fairly, measure staging and loading separately from execution on both systems.
+
 
 ## Shared runtime evidence
 
-A shared versioned JSON timing utility under `common/benchmark/` is used by Weeks 3-5. Records include engine, dataset ID, input size, UTC start, elapsed time, exit status, output row count, and available YARN/Hadoop counters. Download, checksum verification, HDFS staging, and XML normalization are separate from query time.
+A shared versioned JSON timing utility under `common/benchmark/` is used by Weeks 3-5. Records include engine, dataset ID, input size, UTC start, elapsed time, exit status, output row count, and available YARN/Hadoop counters. The historical command times exclude download, verification, HDFS staging and XML normalization. SQLite loading was included.
 
 ## Limitation and next-scale proposal
 
-The desired several-hundred-GB experiment is not claimed as complete. Raw Wikipedia XML normalization was CPU-bound in this interactive run, so the live benchmark stopped at 2 GiB rather than publishing an unreliable partial larger result. The verified full source and manifests remain available.
+The desired several-hundred-GB experiment is not claimed as complete. Raw Wikipedia XML normalization was CPU-bound in this interactive run, so the live benchmark stopped at 2 GiB rather than publishing an unreliable partial larger result. The original raw timings and manifests are outside the repository.
 
 A practical next step is either an overnight/parallel Wikipedia transformation or a small ingestion pilot using Common Crawl WET files, which already contain extracted web text. The pilot should measure conversion and HDFS-staging throughput before committing to hundreds of GB.
 

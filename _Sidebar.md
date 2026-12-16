@@ -15,9 +15,9 @@
 - [8: Wikipedia pageviews](https://github.com/batmandoescalc/big_data/wiki/Week-8%3A-Streaming-Sketches-on-Real-Wikipedia-Traffic)
 - [9: Memory and shared jobs](https://github.com/batmandoescalc/big_data/wiki/Week-9%3A-Memory-Capacity-and-Shared-Hadoop-Jobs)
 - [10: Topic datasets](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot)
+- [11: Student exercise](Student-Notebook-and-Data-Access)
 
 ## Repository
 
 - [Code on dev](https://github.com/batmandoescalc/big_data/tree/dev)
 - [Functions and results](https://github.com/batmandoescalc/big_data/blob/dev/docs/REPOSITORY_GUIDE.md)
-- [Current work](https://github.com/batmandoescalc/big_data/issues/34)
