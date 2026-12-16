@@ -21,7 +21,7 @@ shows the call, the expected result and your result.
 3. Calculate **Jaccard similarity**. Count the distinct pairs that both texts
    contain, then divide by the number of distinct pairs across both.
 
-![Park and Garden share six word pairs and have one different ending each. Their similarity is 6 out of 8, or 0.75.](https://raw.githubusercontent.com/batmandoescalc/big_data/main/docs/student/images/word-pairs.svg)
+![The overlapping hoops hold six shared word pairs. Only “the park” and “the garden” differ, so 6 of 8 match for a score of 0.75.](https://raw.githubusercontent.com/batmandoescalc/big_data/main/docs/student/images/word-pairs.svg)
 
 The [worked example](https://github.com/batmandoescalc/big_data/blob/main/week-11/notebooks/instructor-key.ipynb)
 checks all six comparisons. One scores 1, two score 0.75 and three score 0.
@@ -75,8 +75,9 @@ pairs for further checking.
 
 The notebook limits the input to 64 MiB. Class size and topic quality need
 separate checks. The cluster trusts client usernames, so read-only permissions
-guard against accidental changes. Confirm an approved off-VM backup before
-relying on the library after a reset.
+guard against accidental changes. After a reset, instructors can
+[recover the three saved collections](https://github.com/batmandoescalc/big_data/blob/main/week-10/README.md#recover-the-three-collections).
+Arrange a separate off-VM backup for any new topic.
 
 ## Troubleshooting
 

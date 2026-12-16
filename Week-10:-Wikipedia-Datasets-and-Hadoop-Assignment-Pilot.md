@@ -186,9 +186,11 @@ including articles that are only loosely connected to the original topic.
 
 ### Proving reset recovery
 
-Git holds the manifests. The [recovery command](https://github.com/batmandoescalc/big_data/blob/main/week-10/README.md#optional-instructor-runs)
-downloads the pinned revisions, rebuilds each article file locally and checks
-its SHA-256. It skips verified copies and leaves changed files untouched.
+Start with the [spare copy of all three collections](https://github.com/batmandoescalc/big_data/releases/tag/week-10-collections-v1).
+[Check its SHA-256 before extracting](https://github.com/batmandoescalc/big_data/blob/main/week-10/README.md#recover-the-three-collections).
+If the download or check fails, the recovery command uses the manifests in
+Git to rebuild the files from Wikipedia. It skips verified copies and leaves
+changed files untouched.
 
 The volcano and machine-learning files were deleted and rebuilt successfully on a laptop.
 Volcanoes was also rebuilt on the Hadoop controller in about seven minutes and
@@ -275,8 +277,8 @@ volcanoes in the two countries. [See the counts and method](https://github.com/b
 
 The shared files supported the chess exercise from a second account.
 Before assigning a class, choose a size and topic based on a trial build.
-Maintain a separate backup of the generated files because a pinned
-revision can become unavailable after a VM reset.
+For new topics, back up both files outside the VMs. A pinned Wikipedia
+revision can become unavailable after a reset.
 
 ## Wikipedia size: correct the scope
 
