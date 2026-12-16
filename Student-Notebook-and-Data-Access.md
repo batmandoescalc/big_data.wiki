@@ -90,9 +90,14 @@ relying on the library after a reset.
 
 ## Choose a topic for a live demo
 
-This optional demonstration is separate from the assignment.
-The [topic notebook](https://github.com/batmandoescalc/big_data/blob/main/week-11/notebooks/choose-a-wikipedia-topic.ipynb)
-gets articles directly from Wikipedia, compares vocabulary, shows revision
-links and saves a ZIP. It needs internet access. On December 14 the local
-runs collected five dog-breed articles in 6.6 seconds and 34 sorting-algorithm
-articles in 6.9 seconds. See [setup and measured limits](https://github.com/batmandoescalc/big_data/blob/main/week-11/README.md#optional-online-topic-demo).
+The optional [topic notebook](https://github.com/batmandoescalc/big_data/blob/main/week-11/notebooks/choose-a-wikipedia-topic.ipynb)
+downloads articles directly from Wikipedia and saves a ZIP with revision
+links. It needs internet access. The class assignment compares neighboring
+word pairs. This demo compares how often individual words appear, so two
+articles can score highly even when their words appear in a different order.
+
+On December 14, 2026, a 256 KiB limit gave us five dog-breed articles in
+6.6 seconds and 34 sorting articles in 6.9 seconds. On December 16, the new
+4 MiB limit gave us five and 48 respectively. Both sorting runs compared
+the first 30 articles. If you see `SIZE LIMIT`, the next article did not fit.
+See the [setup and measurements](https://github.com/batmandoescalc/big_data/blob/main/week-11/README.md#optional-online-topic-demo).
