@@ -11,25 +11,13 @@ The short answer is **yes at a small pilot size**. Noah designed the assignment
 and the reproducibility rules. Max built the dataset tools and ran one complete
 dataset through the real Hadoop cluster.
 
-The [student exercise](Student-Notebook-and-Data-Access) uses local
-analysis. The cluster experiment below tested data recovery and distributed
-candidate generation. Students can do the exercise without running that job.
-
-## Wikipedia size: correct the scope
-
-The earlier “all Wikipedia is about 20–30 GB” conclusion was too broad: it
-mixed a cleaned English-text snapshot or compressed download with all revision
-history. Wikimedia documents about **31 TB uncompressed for English Wikipedia
-revision history in June 2025**. Current-only exports and history exports are
-different products; compressed XML and normalized text also have different sizes.
-See [Wikimedia's size explanation](https://meta.wikimedia.org/wiki/Data_dumps/Dumps_sizes_and_growth)
-and [current versus history exports](https://wikitech.wikimedia.org/wiki/MediaWiki_Content_File_Exports).
-
-Also, different topic datasets can overlap. Their combined bytes can exceed one
-unique source corpus without fabricating data. The measured small samples do
-not prove that 100 one-GiB topics are impossible; they also do not prove such a
-collection is practical. A scale claim needs an explicit snapshot, representation,
-overlap rule and measurement. Max is checking the repository's related claims.
+Two separate activities appear on this page. In our **research pilot**, one
+student account rebuilt the volcano articles and ran a Hadoop job to find similar ones.
+In the **class exercise**, an instructor prepares a dataset once and students
+read that shared copy and compare articles on their own computers. Students do not
+collect articles or run the Hadoop job. Start with the
+[student exercise](Student-Notebook-and-Data-Access) or the
+[instructor guide](https://github.com/batmandoescalc/big_data/blob/main/docs/INSTRUCTOR_GUIDE.md).
 
 ## What was asked and what we found
 
@@ -37,11 +25,31 @@ overlap rule and measurement. Max is checking the repository's related claims.
 | --- | --- | --- |
 | Can article text be selected by topic? | Yes. A topic starts with a Wikipedia category and follows subcategories to a fixed depth. | Tested with machine learning and volcanoes. |
 | Can the dataset be rebuilt after a VM reset? | Yes. A saved manifest records exact Wikipedia revision IDs and hashes. | Volcanoes rebuilt byte-for-byte on the Hadoop controller. |
-| Can every student receive a different 1 GiB topic? | Not established. The two bounded samples measured 14.6 and 18.5 MB. Availability depends on topic selection, source representation, and permitted overlap. | No 1 GiB topic build was tested. |
+| Could every student receive a different 1 GiB topic? | Not established. The two bounded samples measured 14.6 and 18.5 MB. Availability depends on topic selection, source representation, and permitted overlap. | No 1 GiB topic build was tested. |
 | What should students do with the articles? | Use word shingles, MinHash, and LSH to find possible near-duplicate articles. | Assignment workflow designed; cluster pilot completed with instructor reference code. |
 | Do local and Hadoop results agree? | Yes for the same LSH pipeline. | Both produced 365 candidate pairs for volcanoes. |
 
+## The terms in one example
+
+The pilot looks for articles that share a lot of wording. Comparing all 3,406
+volcano articles with each other would take 5,798,715 comparisons, so it uses
+shortcuts.
+
+- A **shingle** is a short run of neighboring words. “The volcano erupted again”
+  has two three-word shingles, “the volcano erupted” and “volcano erupted again”.
+- **Jaccard similarity** is the number of shingles two articles share divided by
+  the number of different shingles in either one. Six shared out of eight gives 0.75.
+- **MinHash** shrinks an article's shingles to a short list of numbers, its
+  signature. Similar articles tend to have matching numbers.
+- **LSH** (locality-sensitive hashing) cuts each signature into bands and pairs up
+  articles that match on a whole band. Each pair is a **candidate**, a likely
+  match that still needs an exact check.
+- A **manifest** is the dataset's recipe, and its **SHA-256** is a fingerprint of
+  the article file. A rebuilt file with the same fingerprint has the same contents.
+
 ## How the pieces fit together
+
+This is the pilot's path, with the algorithm steps as Noah first proposed them for students.
 
 ```text
 Wikipedia category
@@ -62,7 +70,8 @@ local and Hadoop checks, exact verification, and a short analysis
 ```
 
 The dataset builder is instructor infrastructure. The similarity functions are
-the main student exercise.
+the main student exercise. In the current class exercise, the verified files go
+from shared HDFS to each student's computer and all of the analysis happens there.
 
 ## Noah's work: designing the assignment
 
@@ -71,7 +80,7 @@ and its [`week-10/README.md`](https://github.com/batmandoescalc/big_data/blob/de
 
 ### A clear student task
 
-The proposed assignment asks students to find related or near-duplicate
+The assignment as first proposed asks students to find related or near-duplicate
 Wikipedia articles without comparing every possible pair. Students:
 
 1. turn article text into overlapping groups of words called shingles;
@@ -110,9 +119,15 @@ This split keeps authentication, downloads, HDFS safety, and reset recovery
 out of the graded algorithm while still requiring students to understand every
 processing step.
 
+The current notebook is smaller. Students write `tokenize`, `shingles` and
+`jaccard`, and compare every pair in a small sample exactly. It leaves out MinHash
+and LSH.
+
 ### Workflow, correctness, and submission evidence
 
-The design covers the full path from signing in to completing the assignment:
+This was the plan for an assignment run on the cluster. The current exercise has
+no Hadoop job to submit. The design covers the full path from signing in to
+completing the assignment:
 
 1. check cluster health and verify the selected dataset manifest;
 2. pass a small hand-checkable fixture locally;
@@ -132,7 +147,8 @@ evidence, limitations, and an AI-use statement.
 
 Before the pilot, Noah confirmed three YARN workers, no active applications,
 about 2.90 TiB free, and no missing or corrupt HDFS blocks. HDFS reported 80
-existing under-replicated blocks. The warning was recorded and later rechecked;
+existing under-replicated blocks, which are pieces of files with fewer copies than
+requested. The warning was recorded and later rechecked;
 it was unchanged. No replication settings were changed.
 
 Noah also restored the successful Week 7 live-Hadoop evidence, added support
@@ -148,12 +164,15 @@ pilot is in [PR #33](https://github.com/batmandoescalc/big_data/pull/33).
 ### Building topic-controlled datasets
 
 The standard-library Python builder walks a Wikipedia category tree breadth
-first to a fixed depth. It pins each page's current revision, downloads that
+first to a fixed depth. Breadth first means it finishes one level of categories
+before opening the next. Depth 0 is the starting category, and depth 1 adds its
+subcategories. It pins each page's current revision, downloads that
 specific revision, normalizes the text, and writes the record format proposed
 in PR #31. It caches requests, retries temporary failures, respects API limits,
 and never exceeds the requested byte ceiling.
 
-Two topic samples were built:
+Machine learning and volcanoes were built on December 2. Chess openings, a
+smaller set for trying the notebook, followed on December 9.
 
 | Topic | Articles | `articles.jsonl` size | Result |
 | --- | ---: | ---: | --- |
@@ -161,7 +180,8 @@ Two topic samples were built:
 | Chess openings | 183 | 1.48 MB | Complete bounded category sample; second-account notebook test passed. |
 | Volcanoes | 3,406 | 18.5 MB | Stopped at category-depth limit. |
 
-None reached the proposed 25 MiB target. Category depth, not only the API
+Neither of the two larger topics reached its 25 MiB ceiling. Chess openings had a
+lower ceiling of 5 MB and did not reach that either. Category depth, not only the API
 rate, controls practical size. Going deeper also increases the chance of
 including articles that are only loosely connected to the original topic.
 
@@ -172,7 +192,7 @@ committed. A restore script reads each manifest, downloads the pinned
 revisions, rebuilds `articles.jsonl`, and checks its SHA-256. It skips a
 correct existing dataset and refuses to overwrite a changed one.
 
-Both sample datasets were deleted and rebuilt successfully on a laptop.
+The volcano and machine-learning files were deleted and rebuilt successfully on a laptop.
 Volcanoes was also rebuilt on the Hadoop controller in about seven minutes and
 matched the original file byte-for-byte.
 
@@ -222,7 +242,8 @@ executed the instructor and completed-student notebooks locally. Both verified
 30-record prefix, while Max's volcano accuracy study covers all article pairs.
 The six-field schema is accepted for the pilot; titles are captured at build
 time while revision IDs pin the article text. Volcanoes/machine learning are
-the main pilot topics; final classroom policy remains Matt's decision.
+the main pilot topics; final classroom policy remains Matt's decision. For a first
+class, the instructor guide suggests chess openings.
 
 ## What the pilot establishes
 
@@ -230,13 +251,39 @@ At Jaccard 0.5, 213 of 5,798,715 volcano article pairs met the threshold.
 The search found 198 of them among 365 candidates, giving 54.2% precision
 and 93.0% recall. Other topics need separate measurements.
 
+Precision asks how many proposed pairs were real matches, which is 198 / 365. The
+other 167 were false alarms. Recall asks how many real matches were found, which is
+198 / 213. The search missed 15. We could count the misses because a separate check
+covered every pair, skipping only those whose sizes ruled out a match. The
+[threshold table](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/cluster-pilot.md#how-accurate-are-the-365-pairs)
+shows how both numbers change when a match is defined more or less strictly.
+
 The shared files supported the chess exercise from a second account.
 Before assigning a class, choose a size and topic based on a trial build.
 Maintain a separate backup of the generated files because a pinned
 revision can become unavailable after a VM reset.
 
+## Wikipedia size: correct the scope
+
+The earlier “all Wikipedia is about 20–30 GB” conclusion was too broad: it
+mixed a cleaned English-text snapshot or compressed download with all revision
+history. Wikimedia documents about **31 TB uncompressed for English Wikipedia
+revision history in June 2025**. Current-only exports and history exports are
+different products; compressed XML and normalized text also have different sizes.
+See [Wikimedia's size explanation](https://meta.wikimedia.org/wiki/Data_dumps/Dumps_sizes_and_growth)
+and [current versus history exports](https://wikitech.wikimedia.org/wiki/MediaWiki_Content_File_Exports).
+
+Also, different topic datasets can overlap. Their combined bytes can exceed one
+unique source corpus without fabricating data. The measured small samples do
+not prove that 100 one-GiB topics are impossible; they also do not prove such a
+collection is practical. A scale claim needs an explicit snapshot, representation,
+overlap rule and measurement. The
+[size table](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/sample-results.md#which-wikipedia-size-is-which)
+sets the different Wikipedia sizes side by side with their sources.
+
 ## Where to read more
 
+- [Week 10 README](https://github.com/batmandoescalc/big_data/blob/main/week-10/README.md), with a check you can run offline
 - [Issue #30: assignment goals and measured findings](https://github.com/batmandoescalc/big_data/issues/30)
 - [PR #31: Noah's assignment design](https://github.com/batmandoescalc/big_data/pull/31)
 - [PR #32: Max's topic-dataset builder](https://github.com/batmandoescalc/big_data/pull/32)
