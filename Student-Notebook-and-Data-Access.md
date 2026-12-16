@@ -87,7 +87,8 @@ relying on the library after a reset.
 | Access denied or file missing | Check the source kind, version, both filenames and read access. |
 | Download stops early | Run all cells again. No copy was saved. |
 | Cannot read the downloaded manifest or download exceeds its byte limit | Retry once. If it happens again, repeat [Part 2, Step 1](https://github.com/batmandoescalc/big_data/blob/main/docs/student/02-shared-data.md#step-1-test-your-connection-before-class). Check for extra lines around your account name. |
-| Saved copy is incomplete or damaged | Move only the folder named in the error to a private location. Run all cells again. |
+| Saved copy is incomplete or damaged | Wait for other downloads to finish and retry. If the error persists, move only the named folder to a private location and run all cells again. |
+| `NO ARTICLES LOADED` | Ignore scores still on screen. Fix the error in section 2, restart the kernel and run all cells again. |
 | Fingerprint or count differs | Stop and confirm the assigned version with your instructor. |
 | Four practice articles appear | Check the settings path and remove stale practice overrides. |
 
