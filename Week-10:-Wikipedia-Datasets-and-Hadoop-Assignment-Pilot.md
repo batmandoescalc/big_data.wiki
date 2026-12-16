@@ -17,7 +17,7 @@ In the **class exercise**, an instructor prepares a dataset once and students
 read that shared copy and compare articles on their own computers. Students do not
 collect articles or run the Hadoop job. Start with the
 [student exercise](Student-Notebook-and-Data-Access) or the
-[instructor guide](https://github.com/batmandoescalc/big_data/blob/main/docs/INSTRUCTOR_GUIDE.md).
+[instructor guide](https://github.com/batmandoescalc/big_data/blob/main/docs/instructor/README.md).
 
 ## What was asked and what we found
 
@@ -26,7 +26,7 @@ collect articles or run the Hadoop job. Start with the
 | Can article text be selected by topic? | Yes. A topic starts with a Wikipedia category and follows subcategories to a fixed depth. | Tested with machine learning and volcanoes. |
 | Can the dataset be rebuilt after a VM reset? | Yes. A saved manifest records exact Wikipedia revision IDs and hashes. | Volcanoes rebuilt byte-for-byte on the Hadoop controller. |
 | Could every student receive a different 1 GiB topic? | Not established. The two bounded samples measured 14.6 and 18.5 MB. Availability depends on topic selection, source representation, and permitted overlap. | No 1 GiB topic build was tested. |
-| What should students do with the articles? | Use word shingles, MinHash, and LSH to find possible near-duplicate articles. | Assignment workflow designed; cluster pilot completed with instructor reference code. |
+| What did the original Hadoop assignment propose? | Use word shingles, MinHash and LSH to find possible duplicates. | Assignment workflow designed; cluster pilot completed with instructor reference code. |
 | Do local and Hadoop results agree? | Yes for the same LSH pipeline. | Both produced 365 candidate pairs for volcanoes. |
 
 ## The terms in one example
@@ -69,14 +69,13 @@ student shingling -> MinHash -> LSH -> candidate pairs
 local and Hadoop checks, exact verification, and a short analysis
 ```
 
-The dataset builder is instructor infrastructure. The similarity functions are
-the main student exercise. In the current class exercise, the verified files go
-from shared HDFS to each student's computer and all of the analysis happens there.
+For the current class exercise the instructor prepares the files. Students
+compare the assigned articles locally using exact Jaccard similarity.
 
 ## Noah's work: designing the assignment
 
 Noah's work is in [PR #31](https://github.com/batmandoescalc/big_data/pull/31)
-and its [`week-10/README.md`](https://github.com/batmandoescalc/big_data/blob/dev/week-10/README.md).
+and its [`week-10/README.md`](https://github.com/batmandoescalc/big_data/blob/main/week-10/README.md).
 
 ### A clear student task
 
@@ -288,6 +287,6 @@ sets the different Wikipedia sizes side by side with their sources.
 - [PR #31: Noah's assignment design](https://github.com/batmandoescalc/big_data/pull/31)
 - [PR #32: Max's topic-dataset builder](https://github.com/batmandoescalc/big_data/pull/32)
 - [PR #33: Max's cluster pilot](https://github.com/batmandoescalc/big_data/pull/33)
-- [Plain answer about dataset feasibility](https://github.com/batmandoescalc/big_data/blob/dev/week-10/docs/question-1-answer.md)
-- [Measured sample sizes and estimates](https://github.com/batmandoescalc/big_data/blob/dev/week-10/docs/sample-results.md)
-- [Cluster pilot instructions and results](https://github.com/batmandoescalc/big_data/blob/dev/week-10/docs/cluster-pilot.md)
+- [Plain answer about dataset feasibility](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/question-1-answer.md)
+- [Measured sample sizes and estimates](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/sample-results.md)
+- [Cluster pilot instructions and results](https://github.com/batmandoescalc/big_data/blob/main/week-10/docs/cluster-pilot.md)

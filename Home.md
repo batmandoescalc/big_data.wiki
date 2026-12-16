@@ -6,13 +6,10 @@ experiments on one Hadoop controller and three workers.
 
 ## Start here
 
-- **Students:** [start with four offline articles](Student-Notebook-and-Data-Access).
-  Try the practice notebook, then choose shared data or a live topic. Shared chess-opening access passed from Noah's account on December 13.
-- **Reviewers:** read the findings below, then follow a weekly page for the
-  method, numbers, interpretation, limitations and evidence.
-- **Code:** [repository on dev](https://github.com/batmandoescalc/big_data/tree/dev),
-  [functions and results index](https://github.com/batmandoescalc/big_data/blob/dev/docs/REPOSITORY_GUIDE.md),
-  [glossary](https://github.com/batmandoescalc/big_data/blob/dev/docs/GLOSSARY.md).
+- [Teach a class](https://github.com/batmandoescalc/big_data/blob/main/docs/instructor/README.md). Choose a collection, verify student access and send one assigned version.
+- [Do the exercise](Student-Notebook-and-Data-Access). Start offline, then use the instructor’s articles.
+- [Review the eleven weeks](#explore-the-study). Follow a question to the result, its limits and the evidence.
+- [Find the code](https://github.com/batmandoescalc/big_data/tree/main) · [Functions and results](https://github.com/batmandoescalc/big_data/blob/main/docs/REPOSITORY_GUIDE.md) · [Glossary](https://github.com/batmandoescalc/big_data/blob/main/docs/GLOSSARY.md)
 
 ## Main findings
 
@@ -30,7 +27,7 @@ experiments on one Hadoop controller and three workers.
 - The year-of-pageviews task was not completed; issue #24 records it as
   superseded.
 - Shared read-only access and Noah's real-topic notebook check passed.
-  Topic quality, final course size/mode decisions and off-VM artifact backup remain open. No 1 GiB topic dataset was demonstrated.
+  Check topic relevance, class size and off-VM backups before each course. No 1 GiB topic dataset was demonstrated.
 - “Wikipedia is only 20–30 GB” is an incorrect generalization. Current text,
   compressed dumps and full revision history are different products; see the
   [scope correction](https://github.com/batmandoescalc/big_data/wiki/Week-10%3A-Wikipedia-Datasets-and-Hadoop-Assignment-Pilot#wikipedia-size-correct-the-scope).

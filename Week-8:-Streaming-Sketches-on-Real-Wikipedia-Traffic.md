@@ -9,7 +9,7 @@
 
 A sketch is a small running summary that gives an approximate answer without keeping every event. Week 7 built four streaming sketches (Bloom, Flajolet-Martin, AMS, DGIM) and tested them on made-up clicks. This week we ran them on a real day of Wikipedia traffic, checked every answer against the exact one, and timed a sketch against an exact count on the real cluster.
 
-Code and full numbers: [`week-08/` README](https://github.com/batmandoescalc/big_data/blob/dev/week-08/README.md), pull request [#23](https://github.com/batmandoescalc/big_data/pull/23), issue [#22](https://github.com/batmandoescalc/big_data/issues/22).
+Code and full numbers: [`week-08/` README](https://github.com/batmandoescalc/big_data/blob/main/week-08/README.md), pull request [#23](https://github.com/batmandoescalc/big_data/pull/23), issue [#22](https://github.com/batmandoescalc/big_data/issues/22).
 
 ## Dataset
 

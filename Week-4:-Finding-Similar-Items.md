@@ -15,7 +15,7 @@
 - Apply them to a real dataset and check the results against exact answers.
 - Run the LSH step on the Hadoop cluster and record runtime.
 
-New to the topic? Start with the [hand-worked walkthrough](https://github.com/batmandoescalc/big_data/blob/dev/week-04/docs/minhash-lsh-walkthrough.md),
+New to the topic? Start with the [hand-worked walkthrough](https://github.com/batmandoescalc/big_data/blob/main/week-04/docs/minhash-lsh-walkthrough.md),
 which follows four tiny documents through every step.
 
 ## Dataset
@@ -30,7 +30,7 @@ Each file was split into **50-word windows starting every 25 words**, giving
 long and repeats no three-word phrase, stride 25 gives its best-aligned pair
 of windows Jaccard 0.60 or higher. Stride 50 could drop it to 0.32. Repeated
 phrases, short replays, and edits can push the score lower.
-[The dataset notes](https://github.com/batmandoescalc/big_data/blob/dev/week-04/docs/dataset.md) give the math, a worked example,
+[The dataset notes](https://github.com/batmandoescalc/big_data/blob/main/week-04/docs/dataset.md) give the math, a worked example,
 the stride comparison, and the coverage it costs.
 
 Overlapping windows from the same file share words by construction. They are
@@ -44,12 +44,12 @@ All code is Python standard library only.
 
 | Step | File | What it does |
 | --- | --- | --- |
-| Shingling | [shingle.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/shingle.py) | Week 2 word rules, word or character k-shingles, crc32 hash to 32 bits |
-| Minhash | [minhash.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/minhash.py) | n = 100 rows of h(x) = (a*x + b) mod (2^61 - 1), seeded; exact and estimated Jaccard |
-| LSH | [lsh.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/lsh.py) | b bands of r rows, SHA-1 bucket keys, candidate pairs, threshold (1/b)^(1/r) |
-| Experiment | [find_similar.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/find_similar.py) | Windows, ground truth, evaluation, top pairs |
-| Chart | [plot_scurve.py](https://github.com/batmandoescalc/big_data/blob/dev/week-04/scripts/plot_scurve.py) | S-curve PNG, or a table without matplotlib |
-| Hadoop | [scripts/hadoop/](https://github.com/batmandoescalc/big_data/tree/dev/week-04/scripts/hadoop) | Banding job, dedupe job, launcher |
+| Shingling | [shingle.py](https://github.com/batmandoescalc/big_data/blob/main/week-04/scripts/shingle.py) | Week 2 word rules, word or character k-shingles, crc32 hash to 32 bits |
+| Minhash | [minhash.py](https://github.com/batmandoescalc/big_data/blob/main/week-04/scripts/minhash.py) | n = 100 rows of h(x) = (a*x + b) mod (2^61 - 1), seeded; exact and estimated Jaccard |
+| LSH | [lsh.py](https://github.com/batmandoescalc/big_data/blob/main/week-04/scripts/lsh.py) | b bands of r rows, SHA-1 bucket keys, candidate pairs, threshold (1/b)^(1/r) |
+| Experiment | [find_similar.py](https://github.com/batmandoescalc/big_data/blob/main/week-04/scripts/find_similar.py) | Windows, ground truth, evaluation, top pairs |
+| Chart | [plot_scurve.py](https://github.com/batmandoescalc/big_data/blob/main/week-04/scripts/plot_scurve.py) | S-curve PNG, or a table without matplotlib |
+| Hadoop | [scripts/hadoop/](https://github.com/batmandoescalc/big_data/tree/main/week-04/scripts/hadoop) | Banding job, dedupe job, launcher |
 
 Shingle hashes use crc32, never Python's built-in `hash()`. That function is
 salted per process, so two Hadoop tasks would hash the same shingle
@@ -234,7 +234,7 @@ seconds went to starting JVMs, asking YARN for containers, and shuffling. An
 identical earlier run took 49.5 s and 55.2 s for the two jobs, so the timings
 vary by 10 to 20 s per job. On 2.2 MB these numbers measure Hadoop's fixed
 overhead, as in Week 3. They do not show how either approach scales.
-[The example run log](https://github.com/batmandoescalc/big_data/blob/dev/week-04/docs/example-run-log.txt) has the full timing record.
+[The example run log](https://github.com/batmandoescalc/big_data/blob/main/week-04/docs/example-run-log.txt) has the full timing record.
 
 ## Limitations
 
@@ -261,4 +261,4 @@ overhead, as in Week 3. They do not show how either approach scales.
 - AI-assisted code was tested (22 Week 4 tests, under Python 3.14 and the
   cluster's 3.9) and must be understood before it is presented as course work.
 
-The repository contains the [complete Week 4 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/dev/week-04) in [pull request #5](https://github.com/batmandoescalc/big_data/pull/5).
+The repository contains the [complete Week 4 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/main/week-04) in [pull request #5](https://github.com/batmandoescalc/big_data/pull/5).

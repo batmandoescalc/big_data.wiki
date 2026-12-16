@@ -1,7 +1,8 @@
 ## Start here
 
 - [Home and main findings](Home)
-- [Student notebook and data access](Student-Notebook-and-Data-Access)
+- [Instructor guide](https://github.com/batmandoescalc/big_data/blob/main/docs/instructor/README.md)
+- [Student guide](https://github.com/batmandoescalc/big_data/blob/main/docs/student/README.md)
 
 ## Experiments
 
@@ -19,5 +20,6 @@
 
 ## Repository
 
-- [Code on dev](https://github.com/batmandoescalc/big_data/tree/dev)
-- [Functions and results](https://github.com/batmandoescalc/big_data/blob/dev/docs/REPOSITORY_GUIDE.md)
+- [Code on main](https://github.com/batmandoescalc/big_data/tree/main)
+- [Functions and results](https://github.com/batmandoescalc/big_data/blob/main/docs/REPOSITORY_GUIDE.md)
+- [Glossary](https://github.com/batmandoescalc/big_data/blob/main/docs/GLOSSARY.md)

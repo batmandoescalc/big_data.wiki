@@ -118,4 +118,4 @@ TensorFlow is designed for tensor and machine-learning workflows, not this relat
 - Limit performance claims to what was actually measured.
 - Review, test, and understand AI-assisted code before presenting it.
 
-The repository contains the [complete Week 3 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/dev/week-03).
+The repository contains the [complete Week 3 code, tests, commands, and discussion](https://github.com/batmandoescalc/big_data/tree/main/week-03).

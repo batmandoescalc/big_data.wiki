@@ -9,7 +9,7 @@
 
 Two questions this week. How much data does it take to run a VM out of memory? And what happens when several students submit Hadoop jobs at the same moment? Nothing was crashed on purpose, and no cluster settings were changed.
 
-Code and full numbers: [`week-09/` README](https://github.com/batmandoescalc/big_data/blob/dev/week-09/README.md), pull requests [#25](https://github.com/batmandoescalc/big_data/pull/25) and [#27](https://github.com/batmandoescalc/big_data/pull/27), issue [#24](https://github.com/batmandoescalc/big_data/issues/24).
+Code and full numbers: [`week-09/` README](https://github.com/batmandoescalc/big_data/blob/main/week-09/README.md), pull requests [#25](https://github.com/batmandoescalc/big_data/pull/25) and [#27](https://github.com/batmandoescalc/big_data/pull/27), issue [#24](https://github.com/batmandoescalc/big_data/issues/24).
 
 ## What was asked, and where it is
 
@@ -44,7 +44,7 @@ small job's own execution remained short.
 
 The workers were fine. The bottleneck is the head node: every submitted job runs a client program there (about 209 MB), and YARN does not count it. Thirty clients would need about 6,270 MB, more than the roughly 5,655 MB the idle head node had available. Both students' safety guards fired.
 
-The [memory log](https://github.com/batmandoescalc/big_data/blob/dev/week-09/results/controller-memory-fifteen-each.txt) shows how fast it fell. The agreed start was 15:51:00.
+The [memory log](https://github.com/batmandoescalc/big_data/blob/main/week-09/results/controller-memory-fifteen-each.txt) shows how fast it fell. The agreed start was 15:51:00.
 
 | Time | Available memory | Since the 15:51:01 sample |
 | --- | ---: | ---: |

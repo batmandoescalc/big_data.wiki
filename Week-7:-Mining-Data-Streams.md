@@ -110,5 +110,5 @@ blocks.
 
 Agreement between the registers proves the merge worked. Across 20 additional trials with 1,000 distinct IDs per trial,
 mean signed error was −5.33%. A negative value means the estimate tended
-to fall below the true count. The original 1.56% error describes one seed. See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/dev/week-07/README.md) for commands, test
+to fall below the true count. The original 1.56% error describes one seed. See the repository [Week 7 README](https://github.com/batmandoescalc/big_data/blob/main/week-07/README.md) for commands, test
 coverage, limitations, and reproduction details.
